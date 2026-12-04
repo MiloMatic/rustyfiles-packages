@@ -1,0 +1,26 @@
+{
+  "id": "finder-quick-actions",
+  "name": "Finder Quick Actions",
+  "version": "0.1.0",
+  "description": "Remove a picture's background, turn pictures, convert them to PNG, JPEG or HEIC, and make a PDF of several. The originals are never changed.",
+  "author": "rustyfiles",
+  "minAppVersion": "0.1.0",
+  "contributes": {
+    "contextActions": [
+      { "id": "remove-bg", "title": "Remove Background", "icon": "image-minus", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["remove-bg", "{paths}"] },
+      { "id": "rotate-left", "title": "Rotate Left (copy)", "icon": "rotate-ccw", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["rotate", "left", "{paths}"] },
+      { "id": "rotate-right", "title": "Rotate Right (copy)", "icon": "rotate-cw", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["rotate", "right", "{paths}"] },
+      { "id": "to-png", "title": "Convert to PNG", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["convert", "png", "{paths}"] },
+      { "id": "to-jpeg", "title": "Convert to JPEG", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["convert", "jpeg", "{paths}"] },
+      { "id": "to-heic", "title": "Convert to HEIC", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["convert", "heic", "{paths}"] },
+      { "id": "pdf", "title": "Create PDF from Images", "icon": "file-image", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["pdf", "{paths}"] }
+    ]
+  }
+}
