@@ -1,22 +1,22 @@
 {
   "id": "finder-quick-actions",
   "name": "Finder Quick Actions",
-  "version": "0.2.0",
-  "description": "Remove a picture's background, convert them to PNG, JPEG or HEIC, and make a PDF of several. The originals are never changed.",
+  "version": "0.3.0",
+  "description": "The picture actions of Finder's Quick Actions that macOS keeps for Finder: Create PDF, Convert Image (to PNG, JPEG or HEIC) and Remove Background. The originals are never changed.",
   "author": "rustyfiles",
   "minAppVersion": "0.1.0",
   "contributes": {
     "contextActions": [
-      { "id": "remove-bg", "title": "Remove Background", "icon": "image-minus", "fileTypes": ["public.image"], "multiple": true,
-        "program": "bin/quick-actions", "args": ["remove-bg", "{paths}"] },
-      { "id": "to-png", "title": "Convert to PNG", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+      { "id": "pdf", "title": "Create PDF", "icon": "file-image", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["pdf", "{paths}"] },
+      { "id": "to-png", "title": "PNG", "submenu": "Convert Image", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
         "program": "bin/quick-actions", "args": ["convert", "png", "{paths}"] },
-      { "id": "to-jpeg", "title": "Convert to JPEG", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+      { "id": "to-jpeg", "title": "JPEG", "submenu": "Convert Image", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
         "program": "bin/quick-actions", "args": ["convert", "jpeg", "{paths}"] },
-      { "id": "to-heic", "title": "Convert to HEIC", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
+      { "id": "to-heic", "title": "HEIC", "submenu": "Convert Image", "icon": "image-down", "fileTypes": ["public.image"], "multiple": true,
         "program": "bin/quick-actions", "args": ["convert", "heic", "{paths}"] },
-      { "id": "pdf", "title": "Create PDF from Images", "icon": "file-image", "fileTypes": ["public.image"], "multiple": true,
-        "program": "bin/quick-actions", "args": ["pdf", "{paths}"] }
+      { "id": "remove-bg", "title": "Remove Background", "icon": "image-minus", "fileTypes": ["public.image"], "multiple": true,
+        "program": "bin/quick-actions", "args": ["remove-bg", "{paths}"] }
     ]
   }
 }
