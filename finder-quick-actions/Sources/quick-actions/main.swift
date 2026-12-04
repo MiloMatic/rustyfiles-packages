@@ -1,6 +1,5 @@
 // The "Finder Quick Actions" package's program (see marketplace/README.md for the protocol):
 //   quick-actions remove-bg <image>…
-//   quick-actions rotate left|right <image>…
 //   quick-actions convert png|jpeg|heic <image>…
 //   quick-actions pdf <image>…
 // Every result is a new file beside its original, never the original itself, with " 2", " 3"…
@@ -61,15 +60,6 @@ func write(_ image: CIImage, as type: UTType, to url: URL) throws {
     guard CGImageDestinationFinalize(dest) else { throw Failure("\(url.lastPathComponent) could not be written.") }
 }
 
-/// The type a file is written back as, and its extension: its own when ImageIO can write it
-/// (so a .jpg stays .jpg), PNG otherwise.
-func writableType(of url: URL) -> (UTType, String) {
-    let own = UTType(filenameExtension: url.pathExtension)
-    let writable = (CGImageDestinationCopyTypeIdentifiers() as? [String]) ?? []
-    if let own, writable.contains(own.identifier) { return (own, url.pathExtension) }
-    return (.png, "png")
-}
-
 /// The extension a converted file gets: the one people use (.jpg rather than .jpeg).
 func fileExtension(_ type: UTType) -> String {
     type == .jpeg ? "jpg" : type.preferredFilenameExtension ?? "img"
@@ -87,15 +77,6 @@ func removeBackground(_ url: URL) throws -> URL {
     let masked = try result.generateMaskedImage(ofInstances: result.allInstances, from: handler, croppedToInstancesExtent: false)
     let out = output(for: url, suffix: "-nobg", ext: "png")
     try write(CIImage(cvPixelBuffer: masked), as: .png, to: out)
-    return out
-}
-
-func rotate(_ url: URL, left: Bool) throws -> URL {
-    // .left / .right orientations turn the picture a quarter counter-clockwise / clockwise
-    let image = try load(url).oriented(left ? .left : .right)
-    let (type, ext) = writableType(of: url)
-    let out = output(for: url, suffix: left ? "-left" : "-right", ext: ext)
-    try write(image, as: type, to: out)
     return out
 }
 
@@ -123,17 +104,13 @@ func makePDF(_ urls: [URL]) throws -> URL {
 }
 
 var args = Array(CommandLine.arguments.dropFirst())
-let usage = "usage: quick-actions remove-bg|rotate left|right|convert png|jpeg|heic|pdf <file>…"
+let usage = "usage: quick-actions remove-bg|convert png|jpeg|heic|pdf <file>…"
 guard !args.isEmpty else { fail(usage); exit(2) }
 let command = args.removeFirst()
 var job: ((URL) throws -> URL)?
 switch command {
 case "remove-bg":
     job = removeBackground
-case "rotate":
-    guard let side = args.first, ["left", "right"].contains(side) else { fail(usage); exit(2) }
-    args.removeFirst()
-    job = { try rotate($0, left: side == "left") }
 case "convert":
     let types: [String: UTType] = ["png": .png, "jpeg": .jpeg, "jpg": .jpeg, "heic": .heic]
     guard let name = args.first, let type = types[name] else { fail(usage); exit(2) }
