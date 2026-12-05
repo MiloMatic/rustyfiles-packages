@@ -1,0 +1,75 @@
+#!/bin/sh
+# Hello World: the one program behind the action and the card. rustyfiles runs it as
+#   hello action <paths…>                   Say Hello in the files' Quick Actions menu
+#   hello report <paths…>                   the card's contents, as soon as the card is shown
+#   hello card <choice> [--shout] <paths…>  the card's button (--shout when Shout is ticked)
+# It runs in the folder shown. What it prints on stdout are JSON lines; an error is a short
+# sentence on stderr and an exit code other than 0. See README.md in this repository.
+set -eu
+
+# A text as a JSON string. Escaping \ and " is enough for file names here; a package in a
+# language with a JSON encoder should use it.
+json() { printf '"%s"' "$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
+
+# A file name in the folder shown that is not taken yet: "Hello.txt", "Hello 2.txt", …
+# A package never overwrites a file the user did not ask it to.
+free_name() {
+    out="$PWD/$1.txt"; n=1
+    while [ -e "$out" ]; do n=$((n + 1)); out="$PWD/$1 $n.txt"; done
+    printf '%s' "$out"
+}
+
+# Writes stdin to the file in $1 under a hidden name first, so that a stopped run (rustyfiles
+# sends SIGTERM when the user stops the Status Center card) leaves nothing half-written.
+save() {
+    part="$(dirname "$1")/.$(basename "$1").part"
+    trap 'rm -f "$part"; exit 143' TERM INT
+    cat > "$part"
+    mv "$part" "$1"
+    trap - TERM INT
+    # "created": rustyfiles selects this file when it lists the folder again
+    echo "{\"type\":\"created\",\"path\":$(json "$1")}"
+}
+
+[ $# -gt 0 ] || { echo "usage: hello action|report|card …" >&2; exit 2; }
+command=$1; shift
+case "$command" in
+action)
+    for path in "$@"; do echo "Hello, $(basename "$path")!"; done | save "$(free_name Hello)"
+    ;;
+report)
+    if [ $# -eq 1 ]; then
+        echo "{\"type\":\"status\",\"tone\":\"ok\",\"text\":$(json "Hello, $(basename "$1")!")}"
+        echo "{\"type\":\"row\",\"label\":\"Size\",\"value\":$(json "$(stat -f %z "$1") bytes"),\"help\":\"A row has a label and a value; help is the text behind this question mark.\"}"
+    else
+        echo "{\"type\":\"status\",\"text\":$(json "Hello, $# items!")}"
+    fi
+    echo '{"type":"text","text":"Pick a language and click Say hello: a text file with a greeting for each item is saved in this folder."}'
+    ;;
+card)
+    [ $# -gt 0 ] || { echo "No language was chosen." >&2; exit 2; }
+    choice=$1; shift
+    shout=no
+    if [ "${1:-}" = --shout ]; then shout=yes; shift; fi
+    case "$choice" in
+        da) hello=Hej ;;
+        tr) hello=Merhaba ;;
+        *) hello=Hello ;;
+    esac
+    total=$#; count=0; lines=""
+    for path in "$@"; do
+        line="$hello, $(basename "$path")!"
+        if [ $shout = yes ]; then line=$(printf '%s' "$line" | tr '[:lower:]' '[:upper:]'); fi
+        lines="$lines$line
+"
+        count=$((count + 1))
+        # moves the Status Center card's progress
+        echo "{\"type\":\"progress\",\"done\":$count,\"total\":$total}"
+    done
+    printf '%s' "$lines" | save "$(free_name "$hello")"
+    ;;
+*)
+    echo "hello: unknown command \"$command\"" >&2
+    exit 2
+    ;;
+esac

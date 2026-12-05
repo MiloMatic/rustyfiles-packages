@@ -1,0 +1,23 @@
+#!/bin/sh
+# Hello filter: the Hello dropdown in the command bar. rustyfiles starts it the first time the
+# dropdown is used and keeps it running, talking in JSON lines on stdin and stdout:
+#   rustyfiles → {"type":"folder","entries":[…]}     a folder is shown: answer with the options
+#   rustyfiles → {"type":"select","ids":[…]}         the ticked options: answer with a predicate
+# The predicate is a list of extensions to keep ("/" for folders); [] means no filter.
+# It ends when its stdin closes. A real filter reads the entries with a JSON parser and counts
+# them (see extension-filter in this repository); this one only matches text.
+
+while IFS= read -r line; do
+    case "$line" in
+    *'"type":"folder"'*)
+        echo '{"type":"options","options":[{"id":"text","label":"Text files"},{"id":"pictures","label":"Pictures"},{"id":"folders","label":"Folders"}]}'
+        ;;
+    *'"type":"select"'*)
+        keep=""
+        case "$line" in *'"text"'*) keep="$keep,\"txt\",\"md\"" ;; esac
+        case "$line" in *'"pictures"'*) keep="$keep,\"jpg\",\"jpeg\",\"png\",\"heic\",\"gif\"" ;; esac
+        case "$line" in *'"folders"'*) keep="$keep,\"/\"" ;; esac
+        echo "{\"type\":\"predicate\",\"extensions\":[${keep#,}]}"
+        ;;
+    esac
+done

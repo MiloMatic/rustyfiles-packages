@@ -1,0 +1,49 @@
+{
+  "id": "hello-world",
+  "name": "Hello World",
+  "version": "0.1.0",
+  "description": "A starting point for your own package: a Say Hello action in the Quick Actions menu, a Hello World card in the details pane and a Hello dropdown in the command bar, all shell scripts.",
+  "author": "rustyfiles-packages",
+  "minAppVersion": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "notes": ["The first version."] }
+  ],
+  "contributes": {
+    "contextActions": [
+      {
+        "id": "say-hello",
+        "title": "Say Hello",
+        "icon": "sparkles",
+        "multiple": true,
+        "program": "bin/hello",
+        "args": ["action", "{paths}"]
+      }
+    ],
+    "detailSections": [
+      {
+        "id": "hello",
+        "title": "Hello World",
+        "icon": "sparkles",
+        "multiple": true,
+        "button": "Say hello",
+        "program": "bin/hello",
+        "args": ["card", "{choice}", "{toggle}", "{paths}"],
+        "choices": [
+          {
+            "title": "Language",
+            "options": [
+              { "id": "en", "title": "English", "detail": "Hello, world!" },
+              { "id": "da", "title": "Dansk", "detail": "Hej, verden!" },
+              { "id": "tr", "title": "Türkçe", "detail": "Merhaba, dünya!" }
+            ]
+          }
+        ],
+        "toggle": { "title": "Shout", "value": "--shout" },
+        "report": { "program": "bin/hello", "args": ["report", "{paths}"] }
+      }
+    ],
+    "toolbarFilters": [
+      { "id": "hello-filter", "title": "Hello", "icon": "funnel", "program": "bin/hello-filter" }
+    ]
+  }
+}
