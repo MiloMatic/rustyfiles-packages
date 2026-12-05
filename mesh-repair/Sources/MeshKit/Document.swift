@@ -32,6 +32,7 @@ public final class MeshDocument: @unchecked Sendable {
     public var repairOptions: RepairOptions {
         var o = RepairOptions()
         o.nudgeSplitVertices = format != .threeMF
+        o.floatPositions = format != .threeMF
         return o
     }
 

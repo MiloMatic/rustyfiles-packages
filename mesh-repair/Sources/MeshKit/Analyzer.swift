@@ -217,11 +217,15 @@ struct Orientation {
         for f in 0..<n where o.patch[f] >= 0 { facesOf[Int(o.patch[f])].append(Int32(f)) }
 
         // Signed volume of each closed patch with the BFS orientation applied.
+        // Measured from a corner of the shell: from the origin, a tiny shell far away gets a
+        // volume made of rounding errors, and its sign changes each time it is flipped.
         func volume(_ p: Int) -> Double {
             var v = 0.0
+            guard let first = facesOf[p].first else { return 0 }
+            let c0 = mesh.corners(Int(first)).0
             for f in facesOf[p] {
                 let (a, b, c) = mesh.corners(Int(f))
-                let s = simd_dot(a, simd_cross(b, c))
+                let s = simd_dot(a - c0, simd_cross(b - c0, c - c0))
                 v += o.flip[Int(f)] ? -s : s
             }
             return v / 6

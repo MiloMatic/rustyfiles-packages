@@ -7,6 +7,10 @@ public struct RepairOptions: Sendable {
     /// STL stores no vertex indices, so a vertex split into two copies at the same spot would be
     /// merged again when the file is loaded. With this on, copies move 1 µm into their own fan.
     public var nudgeSplitVertices = false
+    /// STL keeps coordinates as 32-bit floats: with this on, the repair works on the coordinates
+    /// as they will be written, so a face that only has area in more precise numbers (or a
+    /// nudge smaller than a float step) is dealt with here instead of turning up in the file.
+    public var floatPositions = false
     public init() {}
 }
 
@@ -18,6 +22,8 @@ public struct RepairLog: Sendable {
     public var splitVertices = 0
     public var removedFinFaces = 0
     public var flippedFaces = 0
+    public var zippedSeams = 0
+    public var removedFlatShells = 0
     public var filledHoles = 0
     public var addedFaces = 0
     public var skippedHoles = 0
@@ -31,6 +37,8 @@ public struct RepairLog: Sendable {
         if stitchedVertices > 0 { l.append("Stitched \(stitchedVertices) vertices across small gaps") }
         if splitVertices > 0 { l.append("Separated \(splitVertices) non-manifold vertices") }
         if removedFinFaces > 0 { l.append("Removed \(removedFinFaces) faces from internal walls/fins") }
+        if removedFlatShells > 0 { l.append("Removed \(removedFlatShells) closed shells with no volume") }
+        if zippedSeams > 0 { l.append("Closed \(zippedSeams) zero-width seams") }
         if flippedFaces > 0 { l.append("Flipped \(flippedFaces) faces") }
         if filledHoles > 0 { l.append("Filled \(filledHoles) holes with \(addedFaces) new faces") }
         if skippedHoles > 0 { l.append("Left \(skippedHoles) very large openings unfilled") }
@@ -43,6 +51,7 @@ public enum Repairer {
     public static func repair(_ input: Mesh, options: RepairOptions = RepairOptions(),
                               progress: ((Double) -> Void)? = nil) -> (Mesh, RepairLog) {
         var m = input
+        if options.floatPositions { m.roundToFloat() }
         var log = RepairLog()
         let paintedBefore = countPainted(m)
 
@@ -72,23 +81,57 @@ public enum Repairer {
             log.splitVertices += splitNonManifoldVertices(&m, nudge: options.nudgeSplitVertices)
             if removed == 0 { break }
         }
+        // Separating the sheets that met at a non-manifold edge can leave a seam of no width
+        // whose two sides lie on each other: no face can fill it, so it is zipped shut instead
+        // (in one 3MF, a body touching another along a line left 40 open edges).
+        let zipped = zipSeams(&m)
+        if zipped > 0 {
+            log.zippedSeams = zipped
+            log.removedDegenerate += removeDegenerate(&m)
+            log.removedDuplicates += removeDuplicates(&m)
+            log.splitVertices += splitNonManifoldVertices(&m, nudge: options.nudgeSplitVertices)
+        }
         progress?(0.45)
 
+        log.removedFlatShells += removeFlatShells(&m)
         log.flippedFaces += fixOrientation(&m)
         progress?(0.55)
 
-        let (filled, added, skipped) = HoleFiller.fill(&m, maxEdges: options.maxHoleEdges)
-        log.filledHoles = filled
-        log.addedFaces = added
-        log.skippedHoles = skipped
-        progress?(0.8)
-
-        if filled > 0 {
-            log.removedDegenerate += removeDegenerate(&m)
+        // Filling can make faces that lie on others (a loose triangle's hole is the triangle
+        // itself) or have no area (a hole along a straight line); removing those opens the
+        // surface again, so fill, clean up and zip until nothing changes.
+        for round in 0..<4 {
+            let (filled, added, skipped) = HoleFiller.fill(&m, maxEdges: options.maxHoleEdges)
+            log.filledHoles += filled
+            log.addedFaces += added
+            if round == 0 { log.skippedHoles = skipped }
+            if filled == 0 { break }
+            // a loose triangle or a flat sheet has nothing left once its pairs are removed:
+            // then the filled version is the best there is
+            let before = m
+            let degenerate = removeDegenerate(&m), duplicates = removeDuplicates(&m)
+            log.removedDegenerate += degenerate
+            log.removedDuplicates += duplicates
+            if m.triangles.isEmpty { m = before; break }
+            log.zippedSeams += zipSeams(&m)
             log.splitVertices += splitNonManifoldVertices(&m, nudge: options.nudgeSplitVertices)
             // The new faces follow the boundary, but closed shells may now be decidable inside/out.
+            log.removedFlatShells += removeFlatShells(&m)
             log.flippedFaces += fixOrientation(&m)
+            if degenerate == 0 && duplicates == 0 { break }
         }
+        progress?(0.8)
+
+        // An STL is welded by position when it is read: copies of a vertex at the same spot that
+        // the nudge did not reach would join again and leave the fans touching at a point.
+        if options.nudgeSplitVertices {
+            m.weldExact()
+            log.splitVertices += splitNonManifoldVertices(&m, nudge: true)
+        }
+        // Orientation last, on the shells as they are written: which shell lies inside which
+        // can change with every step above.
+        log.removedFlatShells += removeFlatShells(&m)
+        log.flippedFaces += fixOrientation(&m)
         m.compactVertices()
         log.paintLostFaces = max(0, paintedBefore - countPainted(m))
         progress?(1)
@@ -274,6 +317,7 @@ public enum Repairer {
             for (i, d) in dir.enumerated() where simd_length(d) > 0 {
                 m.positions[originalCount + i] += simd_normalize(d) * delta
             }
+            m.roundToFloat()
         }
         return splitVerts.count
     }
@@ -324,6 +368,149 @@ public enum Repairer {
             for f in facesOf[Int(p)] { keep[Int(f)] = false; removed += 1 }
         }
         if removed > 0 { m.filterTriangles(keep) }
+        return removed
+    }
+
+    /// Boundary loops that enclose no area (a seam whose two sides lie on each other) are zipped
+    /// shut from a tip, a vertex where the two sides meet, along the seam. Where the next vertices
+    /// of the two sides are at the same spot they become one vertex; where one is nearer, it lies
+    /// on the other side's edge, and that edge's face is split there (a T-junction, as left by a
+    /// strip of zero-area faces along a straight line). Two seams on top of each other stay two.
+    /// Returns the number of seams closed.
+    static func zipSeams(_ m: inout Mesh) -> Int {
+        let (loops, _) = HoleFiller.boundaryLoops(m, maxEdges: 100_000)
+        if loops.isEmpty { return 0 }
+        var parent = [Int32: Int32]()
+        func find(_ v: Int32) -> Int32 {
+            var v = v
+            while let p = parent[v], p != v { v = p }
+            return v
+        }
+        // the face on each boundary half-edge, kept up to date as faces are split
+        struct Key: Hashable { var a: Int32, b: Int32 }
+        var owner = [Key: Int]()
+        do {
+            let edges = EdgeTable(mesh: m)
+            for e in 0..<edges.edgeCount where edges.faceCount(e) == 1 {
+                let h = Int(edges.halfedgesOf(e).first!)
+                let t = m.triangles[h / 3]
+                owner[Key(a: t[h % 3], b: t[(h + 1) % 3])] = h / 3
+            }
+        }
+        /// Splits the face on boundary half-edge a→b at vertex v (which lies on it): a→v, v→b.
+        func split(_ a: Int32, _ b: Int32, at v: Int32) -> Bool {
+            guard let f = owner[Key(a: a, b: b)] else { return false }
+            let t0 = m.triangles[f]; let t = [find(t0.x), find(t0.y), find(t0.z)]
+            guard let k = (0..<3).first(where: { t[$0] == a && t[($0 + 1) % 3] == b }) else { return false }
+            let o = t[(k + 2) % 3]
+            m.triangles[f] = Tri(a, v, o)
+            m.appendTriangle(Tri(v, b, o), attr: m.attr(f)?.baseOnly())
+            owner[Key(a: a, b: b)] = nil
+            owner[Key(a: a, b: v)] = f
+            owner[Key(a: v, b: b)] = m.triangles.count - 1
+            return true
+        }
+        var zipped = 0
+        for (loop, _) in loops {
+            let n = loop.count
+            var perimeter = 0.0
+            var area = V3.zero
+            for i in 0..<n {
+                let a = m.positions[Int(loop[i])], b = m.positions[Int(loop[(i + 1) % n])]
+                perimeter += simd_length(b - a)
+                area += simd_cross(a, b)
+            }
+            // a real hole has an area of about its perimeter squared over 4π; a seam has none
+            guard perimeter > 0, simd_length(area) / 2 <= 1e-6 * perimeter * perimeter else { continue }
+            var prev = (0..<n).map { ($0 + n - 1) % n }, next = (0..<n).map { ($0 + 1) % n }
+            var alive = [Bool](repeating: true, count: n)
+            var left = n
+            var stack = Array(0..<n)
+            var closed = false
+            var guardSteps = 4 * n + 16
+            while left > 2, let i = stack.popLast(), guardSteps > 0 {
+                guardSteps -= 1
+                guard alive[i] else { continue }
+                let p = prev[i], q = next[i]
+                let vi = find(loop[i]), vp = find(loop[p]), vq = find(loop[q])
+                let pi = m.positions[Int(vi)], pp = m.positions[Int(vp)], pq = m.positions[Int(vq)]
+                if vp == vq || pp == pq {
+                    if vp != vq { parent[vq] = vp }
+                    // edges p→i and i→q now close on each other: i and q leave the loop
+                    alive[i] = false; alive[q] = false
+                    left -= 2
+                    let r = next[q]
+                    next[p] = r; prev[r] = p
+                    stack.append(p)
+                    closed = true
+                    continue
+                }
+                // a T-junction: the nearer of p and q lies on the other's edge from i
+                let dp = simd_length(pp - pi), dq = simd_length(pq - pi)
+                let (near, far) = dq < dp ? (pq, pp) : (pp, pq)
+                let along = simd_dot(near - pi, far - pi) / simd_length_squared(far - pi)
+                let off = simd_length(pi + (far - pi) * along - near)
+                guard along > 1e-9, along < 1 - 1e-9, off <= 1e-7 * simd_length(far - pi) + 1e-12 else { continue }
+                if dq < dp {
+                    // p→i becomes p→q→i; q→i closes with i→q
+                    guard split(vp, vi, at: vq) else { continue }
+                    alive[i] = false
+                    left -= 1
+                    next[p] = q; prev[q] = p
+                    stack.append(q)
+                } else {
+                    // i→q becomes i→p→q; p→i closes with i→p
+                    guard split(vi, vq, at: vp) else { continue }
+                    alive[i] = false
+                    left -= 1
+                    next[p] = q; prev[q] = p
+                    stack.append(p)
+                }
+                closed = true
+            }
+            if closed { zipped += 1 }
+        }
+        if !parent.isEmpty {
+            for f in m.triangles.indices {
+                let t = m.triangles[f]
+                m.triangles[f] = Tri(find(t.x), find(t.y), find(t.z))
+            }
+        }
+        return zipped
+    }
+
+    /// Closed shells that enclose nothing (two flat faces folded onto two others, left where
+    /// bodies touched): their volume is only rounding noise, so whether they are inside out
+    /// changes each time they are flipped. They hold no material, so they are removed.
+    static func removeFlatShells(_ m: inout Mesh) -> Int {
+        let edges = EdgeTable(mesh: m)
+        let t = Topo.orient(mesh: m, edges: edges, skip: nil)
+        var volume = [Double](repeating: 0, count: t.patchCount)
+        var area = [Double](repeating: 0, count: t.patchCount)
+        // measured from a corner of the shell itself: a tiny shell far from the origin would
+        // otherwise get a volume made of rounding errors
+        var origin = [V3?](repeating: nil, count: t.patchCount)
+        for f in m.triangles.indices where t.patch[f] >= 0 {
+            let p = Int(t.patch[f])
+            if origin[p] == nil { origin[p] = m.corners(f).0 }
+            let o = origin[p]!
+            let (a, b, c) = m.corners(f)
+            let s = simd_dot(a - o, simd_cross(b - o, c - o)) / 6
+            volume[p] += t.flip[f] ? -s : s
+            area[p] += simd_length(simd_cross(b - a, c - a)) / 2
+        }
+        var flat = [Bool](repeating: false, count: t.patchCount)
+        var removed = 0
+        for p in 0..<t.patchCount where t.closed[p] && area[p] > 0 {
+            // a sphere has volume ≈ 0.09·area^1.5; a millionth of that is no volume at all
+            if abs(volume[p]) <= 1e-7 * pow(area[p], 1.5) { flat[p] = true; removed += 1 }
+        }
+        if removed == 0 { return 0 }
+        var keep = [Bool](repeating: true, count: m.triangles.count)
+        for f in m.triangles.indices where t.patch[f] >= 0 && flat[Int(t.patch[f])] { keep[f] = false }
+        // a part that is only a flat sheet (filled from both sides) is left as it is
+        if !keep.contains(true) { return 0 }
+        m.filterTriangles(keep)
         return removed
     }
 

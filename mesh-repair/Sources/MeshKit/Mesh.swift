@@ -91,6 +91,11 @@ public struct Mesh {
         return simd_length(simd_cross(b - a, c - a)) <= 1e-12 * l
     }
 
+    /// Rounds every coordinate to the nearest 32-bit float, as STL stores them.
+    public mutating func roundToFloat() {
+        for i in positions.indices { positions[i] = V3(SIMD3<Float>(positions[i])) }
+    }
+
     /// Merge vertices with identical coordinates. Returns the number of vertices removed.
     @discardableResult
     public mutating func weldExact() -> Int {

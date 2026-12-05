@@ -5,13 +5,30 @@ import simd
 enum HoleFiller {
     /// Returns (holes filled, faces added, holes skipped).
     static func fill(_ m: inout Mesh, maxEdges: Int) -> (Int, Int, Int) {
+        let (loops, skipped) = boundaryLoops(m, maxEdges: maxEdges)
+        var filled = 0, added = 0
+        for (loop, face) in loops {
+            // Fill polygon runs opposite to the boundary half-edges.
+            let q = [loop[0]] + loop.dropFirst().reversed()
+            let base = m.attr(face)?.baseOnly()
+            let tris = q.count <= 80 ? minimumArea(q, m.positions) : earClip(q, m.positions)
+            for t in tris { m.appendTriangle(t, attr: base) }
+            added += tris.count
+            filled += 1
+        }
+        return (filled, added, skipped)
+    }
+
+    /// The closed boundary loops (vertices in the order of the boundary half-edges, and a face on
+    /// the loop), and how many open runs could not be followed round or were too long.
+    static func boundaryLoops(_ m: Mesh, maxEdges: Int) -> (loops: [(verts: [Int32], face: Int)], skipped: Int) {
         let edges = EdgeTable(mesh: m)
         var outgoing = [Int32: [Int32]]()   // start vertex -> boundary half-edges
         for e in 0..<edges.edgeCount where edges.faceCount(e) == 1 {
             let h = edges.halfedgesOf(e).first!
             outgoing[EdgeTable.from(m, h), default: []].append(h)
         }
-        if outgoing.isEmpty { return (0, 0, 0) }
+        if outgoing.isEmpty { return ([], 0) }
         var used = Set<Int32>()
         var loops: [(verts: [Int32], face: Int)] = []
         var skipped = 0
@@ -35,17 +52,7 @@ enum HoleFiller {
                 loops.append((verts, Int(h0 / 3)))
             }
         }
-        var filled = 0, added = 0
-        for (loop, face) in loops {
-            // Fill polygon runs opposite to the boundary half-edges.
-            let q = [loop[0]] + loop.dropFirst().reversed()
-            let base = m.attr(face)?.baseOnly()
-            let tris = q.count <= 80 ? minimumArea(q, m.positions) : earClip(q, m.positions)
-            for t in tris { m.appendTriangle(t, attr: base) }
-            added += tris.count
-            filled += 1
-        }
-        return (filled, added, skipped)
+        return (loops, skipped)
     }
 
     /// Optimal triangulation minimizing total area (Liepa / Barequet), O(n^3).
