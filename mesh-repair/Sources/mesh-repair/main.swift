@@ -71,7 +71,7 @@ func report(_ url: URL) {
     // STL and 3MF are in millimetres
     say(["type": "row", "label": "Volume", "value": volume > 0 ? String(format: "%.2f cm³", volume / 1000) : "—"])
     if errors > 0 {
-        say(["type": "text", "text": "Fix issues saves a repaired copy beside the file. In a 3MF only the meshes change; plates and settings are kept."])
+        say(["type": "text", "text": "Fix issues saves a repaired copy beside the file, or repairs the file itself when Replace file is ticked. In a 3MF only the meshes change; plates and settings are kept."])
     }
     say(["type": "button", "enabled": errors > 0])
 }
@@ -80,7 +80,9 @@ func report(_ url: URL) {
 nonisolated(unsafe) var writing: URL?
 nonisolated(unsafe) var stopSource: DispatchSourceSignal?
 
-func repair(_ url: URL) {
+/// `replace`: the repaired mesh takes the file's place (Replace file in the card) instead of
+/// going beside it; it is written next to it first, so a failed or stopped run leaves the file.
+func repair(_ url: URL, replace: Bool) {
     signal(SIGTERM, SIG_IGN)
     let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .global())
     source.setEventHandler {
@@ -104,18 +106,30 @@ func repair(_ url: URL) {
         }
         meshes[part.id] = m
     }
-    let dest = doc.suggestedRepairURL()
+    let dest = replace
+        ? url.deletingLastPathComponent().appendingPathComponent(".\(url.deletingPathExtension().lastPathComponent).repairing.\(url.pathExtension)")
+        : doc.suggestedRepairURL()
     writing = dest
     do { try doc.save(replacing: meshes, to: dest) } catch {
         try? FileManager.default.removeItem(at: dest)
         fail("The repaired mesh could not be saved: \(error.localizedDescription)")
     }
+    if replace {
+        do { _ = try FileManager.default.replaceItemAt(url, withItemAt: dest) } catch {
+            try? FileManager.default.removeItem(at: dest)
+            fail("The file could not be replaced: \(error.localizedDescription)")
+        }
+    }
     writing = nil
-    say(["type": "created", "path": dest.path])
+    say(["type": "created", "path": replace ? url.path : dest.path])
     say(["type": "progress", "done": 1, "total": 1])
 }
 
-let args = Array(CommandLine.arguments.dropFirst())
-guard args.count == 2, ["report", "repair"].contains(args[0]) else { fail("usage: mesh-repair report|repair <file.stl|file.3mf>", code: 2) }
+var args = Array(CommandLine.arguments.dropFirst())
+let replace = args.count == 3 && args[0] == "repair" && args[1] == "--replace"
+if replace { args.remove(at: 1) }
+guard args.count == 2, ["report", "repair"].contains(args[0]) else {
+    fail("usage: mesh-repair report <file> | mesh-repair repair [--replace] <file>  (STL or 3MF)", code: 2)
+}
 let url = URL(fileURLWithPath: args[1])
-if args[0] == "report" { report(url) } else { repair(url) }
+if args[0] == "report" { report(url) } else { repair(url, replace: replace) }
