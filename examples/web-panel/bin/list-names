@@ -1,0 +1,9 @@
+#!/bin/sh
+# Writes the names of the selected items to "Selected names.txt" in the folder (or
+# "Selected names 2.txt" and so on: it never overwrites a file), and tells rustyfiles about it.
+folder=$1; shift
+out="$folder/Selected names.txt"; n=2
+while [ -e "$out" ]; do out="$folder/Selected names $n.txt"; n=$((n + 1)); done
+for p in "$@"; do basename "$p"; done > "$out" || exit 1
+# a quote or backslash in the path is escaped, so the line stays valid JSON
+printf '{"type":"created","path":"%s"}\n' "$(printf '%s' "$out" | sed 's/[\\"]/\\&/g')"
