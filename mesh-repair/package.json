@@ -1,0 +1,23 @@
+{
+  "id": "mesh-repair",
+  "name": "3D Mesh repair",
+  "version": "0.1.0",
+  "description": "A Mesh check section in the details pane for one STL or 3MF file: it finds holes, non-manifold edges and vertices, flipped faces, inside-out shells, degenerate and duplicate faces, and shows self-intersections and overlapping shells. Fix issues saves a repaired copy beside the file, which is never changed; in a 3MF only the meshes change.",
+  "author": "rustyfiles",
+  "minAppVersion": "0.1.0",
+  "contributes": {
+    "detailSections": [
+      {
+        "id": "check",
+        "title": "Mesh check",
+        "icon": "wrench",
+        "fileTypes": ["public.standard-tesselated-geometry-format", "public.3mf", "org.3mf.3mf", "com.microsoft.3mf", "com.bambulab.3mf", "com.trice3d.3mf"],
+        "multiple": false,
+        "button": "Fix issues",
+        "program": "bin/mesh-repair",
+        "args": ["repair", "{paths}"],
+        "report": { "program": "bin/mesh-repair", "args": ["report", "{paths}"] }
+      }
+    ]
+  }
+}
