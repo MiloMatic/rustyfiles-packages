@@ -20,8 +20,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/extension-filter-0.3.0/extension-filter-0.3.0.zip",
-      "sha256": "4badbe7a1c9eafb81ecaedd5d4eb160886d74cca1affac2b0c05cce0fcb8cb67",
-      "size": 80606
+      "sha256": "af81127cf5a26214f595380cea622bc010c040a7a5621d84b5236eba14a787ff",
+      "size": 80605
     },
     {
       "manifest": {
@@ -113,7 +113,7 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/finder-quick-actions-0.3.0/finder-quick-actions-0.3.0.zip",
-      "sha256": "d5c073548730a222a17ad33aff4a96edf05799a10443abbdae3958277c4d52e1",
+      "sha256": "bfe12766a0a068ca971b33dbfc22b7dc6d32188a7a275429db875be14d5df6bc",
       "size": 54383
     },
     {
@@ -396,8 +396,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.0/image-converter-0.1.0.zip",
-      "sha256": "e698b2d416559686df85ffd702972bda2bc3dba3d125f7eb8e4c7383488d8731",
-      "size": 73429
+      "sha256": "7a2676d25d01e03ec8df292a9649fbc765e9eea868de8103356bccf208f1f3b5",
+      "size": 73427
     },
     {
       "manifest": {
@@ -465,8 +465,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/mesh-repair-0.4.0/mesh-repair-0.4.0.zip",
-      "sha256": "b43f07fe603d7eb81c327e95e2eda0edbe19dae1f89a3c94bb23af96a51ed64b",
-      "size": 398683
+      "sha256": "5e27a0b8b8ab1a07e9cf0a732bf46b4d65ccebfb1dcd4aa0356c716e0f81b1ef",
+      "size": 398681
     },
     {
       "manifest": {
@@ -640,8 +640,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/video-encoder-0.1.0/video-encoder-0.1.0.zip",
-      "sha256": "70ad63b974eaa8dd3d6864400691ed4e42c37f11d872e48f647c5a219a109484",
-      "size": 163649
+      "sha256": "d3fffddb416caf30a0415ea67a8b67a2e432b67ca572133fdf12c1af4fd2b8b7",
+      "size": 163647
     }
   ]
 }
