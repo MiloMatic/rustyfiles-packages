@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds every package in marketplace/ (a folder with package.json and a Swift package) and
-# puts it, zipped, in the local source Settings › Marketplace lists. macos/build.sh runs it to
-# put them in the app (Contents/Resources/marketplace), so they come with rustyfiles.
+# puts it, zipped, in the local source Settings › Marketplace lists. None of them is part of
+# rustyfiles: the app only has the Marketplace, and the user adds the packages.
 # usage: marketplace/build.sh [source folder]
 #   default: $RF_MARKETPLACE_DIR/source, else ~/Library/Application Support/rustyfiles/marketplace/source
 set -euo pipefail
@@ -11,7 +11,7 @@ DEST="${1:-}"
 [ -n "$DEST" ] || DEST="${RF_MARKETPLACE_DIR:+$RF_MARKETPLACE_DIR/source}"
 [ -n "$DEST" ] || DEST="$HOME/Library/Application Support/rustyfiles/marketplace/source"
 mkdir -p "$DEST"
-# RF_UNIVERSAL=1 (macos/build.sh for a release): Apple silicon and Intel, as the app
+# RF_UNIVERSAL=1: Apple silicon and Intel, as a release of the app
 ARCH=()
 [ "${RF_UNIVERSAL:-0}" = 1 ] && ARCH=(--arch arm64 --arch x86_64)
 
