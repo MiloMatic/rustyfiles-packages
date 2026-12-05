@@ -120,11 +120,17 @@
       "manifest": {
         "id": "hello-world",
         "name": "Hello World",
-        "version": "0.1.0",
-        "description": "A starting point for your own package: a Say Hello action in the Quick Actions menu, a Hello World card in the details pane and a Hello dropdown in the command bar, all shell scripts.",
+        "version": "0.2.0",
+        "description": "A starting point for your own package: a Say Hello action in the Quick Actions menu, a Hello World card in the details pane, a Hello dropdown in the command bar and a panel with a slider in the sidebar, all shell scripts.",
         "author": "rustyfiles-packages",
         "minAppVersion": "0.1.0",
         "changes": [
+          {
+            "version": "0.2.0",
+            "notes": [
+              "A Hello panel in the sidebar, with a slider and a button."
+            ]
+          },
           {
             "version": "0.1.0",
             "notes": [
@@ -202,12 +208,21 @@
               "icon": "funnel",
               "program": "bin/hello-filter"
             }
+          ],
+          "panels": [
+            {
+              "id": "hello-panel",
+              "title": "Hello",
+              "icon": "sparkles",
+              "place": "sidebar",
+              "program": "bin/hello-panel"
+            }
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/hello-world-0.1.0/hello-world-0.1.0.zip",
-      "sha256": "c06d84a6f0dc6edb50c182d217e824aaee369eb0c67cc2f23751c368cb3550c7",
-      "size": 3360
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/hello-world-0.2.0/hello-world-0.2.0.zip",
+      "sha256": "964f42ed3b5aa4935a8c30cadf06e328974c3273bfc6a80ac0758bb49269ea6b",
+      "size": 4344
     },
     {
       "manifest": {
@@ -398,6 +413,45 @@
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.0/image-converter-0.1.0.zip",
       "sha256": "7a2676d25d01e03ec8df292a9649fbc765e9eea868de8103356bccf208f1f3b5",
       "size": 73427
+    },
+    {
+      "manifest": {
+        "id": "image-resizer",
+        "name": "Image resizer",
+        "version": "0.1.0",
+        "description": "A Resize panel in the details pane for the selected pictures: sliders for the size and the quality, the new size and file size as you move them, and a button that saves a copy beside the original, which is never changed.",
+        "author": "rustyfiles-packages",
+        "minAppVersion": "0.1.0",
+        "changes": [
+          {
+            "version": "0.1.0",
+            "notes": [
+              "The first version."
+            ]
+          }
+        ],
+        "contributes": {
+          "panels": [
+            {
+              "id": "resize",
+              "title": "Resize",
+              "icon": "image-down",
+              "place": "details",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/image-resizer",
+              "args": [
+                "panel"
+              ]
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-resizer-0.1.0/image-resizer-0.1.0.zip",
+      "sha256": "63ef3fb34ebe5076af807bfec96c780ddaa4e08288b435011e0a63daf0e7db1f",
+      "size": 70845
     },
     {
       "manifest": {
