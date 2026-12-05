@@ -1,0 +1,80 @@
+{
+  "id": "video-encoder",
+  "name": "Video encoder",
+  "version": "0.1.0",
+  "description": "An Encode video section in the details pane for the selected videos: ready-made settings for social media, Facebook, Instagram, TikTok, YouTube, LinkedIn and X, and formats such as H.264, HEVC, ProRes, M4A and GIF. The new file is put beside the original, which is never changed. Uses the Mac's own encoders.",
+  "author": "rustyfiles",
+  "minAppVersion": "0.1.0",
+  "contributes": {
+    "detailSections": [
+      {
+        "id": "encode",
+        "title": "Encode video",
+        "icon": "video",
+        "fileTypes": ["public.movie"],
+        "multiple": true,
+        "button": "Encode",
+        "program": "bin/video-encoder",
+        "args": ["encode", "{choice}", "{paths}"],
+        "choices": [
+          { "title": "Social media", "options": [
+            { "id": "social", "title": "Best for social media",
+              "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC · about 10 Mbit/s" },
+            { "id": "social-9x16", "title": "Vertical 9:16 (Reels, Stories, TikTok, Shorts)",
+              "detail": "1080 × 1920 · the middle is kept, the sides are cut off · H.264, AAC" },
+            { "id": "social-4x5", "title": "Portrait 4:5 (feed)",
+              "detail": "1080 × 1350 · the middle is kept · H.264, AAC" },
+            { "id": "social-1x1", "title": "Square 1:1",
+              "detail": "1080 × 1080 · the middle is kept · H.264, AAC" },
+            { "id": "social-16x9", "title": "Landscape 16:9",
+              "detail": "1920 × 1080 · the middle is kept · H.264, AAC" }
+          ]},
+          { "title": "Facebook", "options": [
+            { "id": "facebook-feed", "title": "Facebook post",
+              "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC" },
+            { "id": "facebook-reel", "title": "Facebook Reel / Story",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC" }
+          ]},
+          { "title": "Instagram", "options": [
+            { "id": "instagram-reel", "title": "Instagram Reel / Story",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC" },
+            { "id": "instagram-feed", "title": "Instagram post 4:5",
+              "detail": "1080 × 1350 · the middle is kept · H.264, AAC" },
+            { "id": "instagram-square", "title": "Instagram post 1:1",
+              "detail": "1080 × 1080 · the middle is kept · H.264, AAC" }
+          ]},
+          { "title": "TikTok and YouTube", "options": [
+            { "id": "tiktok", "title": "TikTok",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC" },
+            { "id": "youtube-shorts", "title": "YouTube Shorts",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC" },
+            { "id": "youtube-1080", "title": "YouTube 1080p",
+              "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264 about 16 Mbit/s, AAC 192 kbit/s" },
+            { "id": "youtube-4k", "title": "YouTube 4K",
+              "detail": "Keeps the video's shape, at most 3840 × 2160 (never made larger) · H.264 about 45 Mbit/s" }
+          ]},
+          { "title": "LinkedIn and X", "options": [
+            { "id": "linkedin", "title": "LinkedIn",
+              "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC" },
+            { "id": "x", "title": "X (Twitter)",
+              "detail": "Keeps the video's shape, at most 1920 × 1200 · H.264, AAC" }
+          ]},
+          { "title": "Formats", "options": [
+            { "id": "mp4-h264", "title": "MP4 · H.264 (plays everywhere)",
+              "detail": "Same size and frame rate (at most 4K) · AAC sound" },
+            { "id": "mp4-hevc", "title": "MP4 · HEVC (smaller file)",
+              "detail": "Same size and frame rate, about half the size of H.264 · plays on newer devices" },
+            { "id": "mp4-720p", "title": "MP4 · 720p (small, for sending)",
+              "detail": "At most 1280 × 720, 30 fps · H.264 about 3 Mbit/s" },
+            { "id": "mov-prores", "title": "MOV · ProRes 422 (for editing)",
+              "detail": "Same size and frame rate · large files that editing programs handle quickly" },
+            { "id": "m4a", "title": "Sound only · M4A",
+              "detail": "The sound as AAC, without the picture" },
+            { "id": "gif", "title": "Animated GIF",
+              "detail": "480 pixels wide, 10 frames a second, the first 15 seconds · no sound" }
+          ]}
+        ]
+      }
+    ]
+  }
+}
