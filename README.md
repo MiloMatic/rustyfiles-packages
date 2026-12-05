@@ -4,14 +4,16 @@ Community packages for the **Marketplace** in [rustyfiles](https://github.com/ge
 for macOS, and the guide for making your own.
 
 A package adds things to rustyfiles: actions in the files' right-click menu, a card in the details
-pane, a filter in the command bar. It never puts code inside rustyfiles: it is a folder with a
+pane, a filter in the command bar, and panels of its own with sliders, buttons, fields and lists
+in the sidebar or the details pane. It never puts code inside rustyfiles: it is a folder with a
 `package.json`, which says what the package adds, and programs of its own. rustyfiles draws every
-menu item, button and card itself and runs the package's programs when the user asks for them.
-No package comes with rustyfiles; every package is one the user adds.
+menu item, button, card and panel itself, with the same controls as the rest of the app, and runs
+the package's programs. No package comes with rustyfiles; every package is one the user adds.
 
 - [Adding a package to rustyfiles](#adding-a-package-to-rustyfiles)
 - [The packages](#the-packages)
 - [Making a package](#making-a-package): start from [`hello-world`](hello-world)
+- [Rules for a pull request with a package](CONTRIBUTING.md)
 - [Building the packages here](#building-the-packages-here)
 - [Publishing](#publishing-for-the-maintainers-of-this-repository)
 - [Sharing your package](#sharing-your-package)
@@ -37,11 +39,12 @@ gets **Update** and **What's new**.
 
 | Package | What it adds |
 | --- | --- |
-| `hello-world` | A starting point for your own package: **Say Hello** in Quick Actions, a **Hello World** card in the details pane and a **Hello** dropdown in the command bar, all shell scripts |
+| `hello-world` | A starting point for your own package: **Say Hello** in Quick Actions, a **Hello World** card in the details pane, a **Hello** dropdown in the command bar and a **Hello** panel with a slider in the sidebar, all shell scripts |
 | `finder-quick-actions` | The picture Quick Actions macOS keeps for Finder: Create PDF, Convert Image (PNG, JPEG, HEIC), Remove Background |
 | `extension-filter` | Lets you filter by file type, with a dropdown of the file types in the current folder |
 | `video-encoder` | A simple way to encode videos to formats optimised for social media |
 | `image-converter` | A simple way to convert images to formats optimised for social media |
+| `image-resizer` | A **Resize** panel in the details pane for pictures: sliders for the size and the quality, the new size and file size as you move them, and a button that saves a copy |
 | `mesh-repair` | **3D Mesh repair**: a **Mesh check** section for one STL or 3MF file that lists what is wrong with the mesh, and **Fix issues**, which saves a repaired copy |
 
 The Video encoder package uses AVFoundation, so the Mac's own hardware encoders do the work and
@@ -85,13 +88,14 @@ can have).
 ## Making a package
 
 The quickest start is a copy of [`hello-world`](hello-world). It has one of each thing a package
-can add, written as two shell scripts, so nothing needs to be built:
+can add, written as shell scripts, so nothing needs to be built:
 
 ```
 hello-world/
-  package.json        what it adds: an action, a card and a filter
+  package.json        what it adds: an action, a card, a filter and a panel
   bin/hello           the action, the card's report and the card's button
   bin/hello-filter    the filter, which keeps running and talks in JSON lines
+  bin/hello-panel     the sidebar panel, which keeps running and talks in JSON lines
 ```
 
 1. Copy the folder and give the copy its own `id` (and `name`) in `package.json`.
@@ -103,6 +107,7 @@ hello-world/
    bin/hello report notes.txt
    bin/hello card da --shout notes.txt
    printf '%s\n' '{"type":"folder","entries":[]}' '{"type":"select","ids":["text"]}' | bin/hello-filter
+   printf '%s\n' '{"type":"context","selection":[],"count":2}' '{"type":"event","id":"size","kind":"change","value":70}' | bin/hello-panel
    ```
 
 4. Put the folder in Local packages; it shows up under **Available**: click **Install** (see
@@ -111,17 +116,25 @@ hello-world/
 After that, write the programs in whatever you like: a Swift tool, a Python script, a binary.
 The packages in this repository are written in Swift and are complete examples of each kind of
 contribution: `finder-quick-actions` (actions), `extension-filter` (a filter), `video-encoder`
-and `image-converter` (cards with choices), `mesh-repair` (a card with a report and a checkbox).
+and `image-converter` (cards with choices), `mesh-repair` (a card with a report and a checkbox),
+`image-resizer` (a panel with sliders and a live estimate).
 
-The rest of this section is the reference: the manifest, how programs are run, and the three
+A package that needs more than a card's one dropdown and one button makes a
+[panel](#panels-controls-of-your-own-in-the-sidebar-or-the-details-pane): it describes its controls
+and rustyfiles draws them, so it can have any number of sliders, fields and buttons without
+rustyfiles changing.
+
+The rest of this section is the reference: the manifest, how programs are run, and the
 protocols.
 
 ### What a package can and cannot do
 
 | A package can | A package cannot |
 | --- | --- |
-| Add actions to the files' right-click menu (**Quick Actions** submenu) | Add items anywhere else in menus, toolbars or the sidebar |
-| Add a card to the details pane, with a report, one dropdown of choices, one checkbox and one button | Draw its own controls or windows inside rustyfiles, or add more than one button to a card |
+| Add actions to the files' right-click menu (**Quick Actions** submenu) | Add items to rustyfiles' own menus and toolbar |
+| Add a card to the details pane, with a report, one dropdown of choices, one checkbox and one button | Draw pixels itself, or open windows inside rustyfiles |
+| Add panels to the sidebar or the details pane, made of any number of rustyfiles' controls (sliders, buttons, fields, dropdowns, lists, pictures …), changed live by its program | Use a control rustyfiles does not have (it is then added to rustyfiles for everyone) |
+| Show a web page in a panel, in a package you keep in Local packages for yourself | Have a web panel in this repository's Marketplace (see [webPanels](#webpanels-a-web-page-for-your-own-packages-only)) |
 | Add a dropdown to the command bar that filters the list **by extension** (and folders) | Filter by size, date, contents or name, or sort the list |
 | Run any program you ship: a Swift tool, a shell script, a Python script, … | Run code inside rustyfiles, or read its settings or state |
 | Read and write files, use the network and the Mac's frameworks (it runs as the user) | Run on its own: a program only runs when the user uses what it adds |
@@ -176,7 +189,8 @@ the programs that the manifest names into `bin/`.
   "contributes": {
     "contextActions": [ … ],
     "detailSections": [ … ],
-    "toolbarFilters": [ … ]
+    "toolbarFilters": [ … ],
+    "panels": [ … ]
   }
 }
 ```
@@ -190,7 +204,7 @@ the programs that the manifest names into `bin/`.
 | `author` | no | Shown beside the version. |
 | `minAppVersion` | no | The oldest rustyfiles it works with; the install is refused on an older one. |
 | `changes` | no | What each version changed. When an update is offered, **What's new** lists the notes of every version after the installed one. |
-| `contributes` | yes | What the package adds: any of the three lists below. |
+| `contributes` | yes | What the package adds: any of the lists below (`contextActions`, `detailSections`, `toolbarFilters`, `panels`, `webPanels`). |
 
 Every `program` is a path inside the package, such as `bin/tool`. Every `id` inside
 `contributes` should stay the same across versions, because what the user chose in a card is
@@ -329,6 +343,121 @@ program → rustyfiles   {"type":"predicate","extensions":["jpg","/"]}
 
 The choice belongs to the tab and starts over in each folder.
 
+### panels: controls of your own in the sidebar or the details pane
+
+```json
+{ "id": "resize", "title": "Resize", "icon": "image-down", "place": "details",
+  "fileTypes": ["public.image"], "multiple": true,
+  "program": "bin/image-resizer", "args": ["panel"] }
+```
+
+| Field | What it is |
+| --- | --- |
+| `id`, `title`, `icon` | The panel's title line. |
+| `place` | `"sidebar"`: at the bottom of the sidebar, above Settings; the title folds it away. `"details"`: a card in the details pane, under the other cards. |
+| `fileTypes`, `multiple` | For `"details"`: shown when the selection matches, as for `detailSections`. The sidebar shows its panels whatever is selected. |
+| `program`, `args` | The program that makes the panel. `args` has no placeholders here: the program is told the selection in messages. |
+
+The package does not draw the panel. It sends rustyfiles a tree of controls, and rustyfiles draws
+them with AppKit, the same controls as the rest of the window, in light and dark mode. So a panel
+is as fast as rustyfiles' own, and needs nothing new in rustyfiles to have any number of controls.
+
+**The program** is started when the panel is shown and **keeps running**. It runs in the package's
+folder, with `RF_PACKAGE_DIR` set, and talks with rustyfiles in JSON lines:
+
+```
+rustyfiles → program   {"type":"context","folder":"/…","selection":["/…/a.jpg"],"count":1,"appearance":"dark"}
+program → rustyfiles   {"type":"view","body":[ …controls… ]}
+rustyfiles → program   {"type":"event","id":"size","kind":"input","value":42}
+program → rustyfiles   {"type":"update","id":"newSize","props":{"value":"1680 × 1260"}}
+```
+
+- `context` comes first, then whenever the folder or the selection changes (at most every 0.1 s:
+  holding an arrow key is one message). `selection` holds at most 1000 paths; `count` is how many
+  there are.
+- `view` replaces the whole panel. Controls with the same `id` are kept, so a slider being dragged
+  or a field being typed in is not interrupted. Send `view` when the panel's shape changes (a
+  new selection), and `update` for anything smaller.
+- `update` changes some properties of the control with that `id` (any of the properties below).
+- `event` is the user using a control: `kind` is `click` (button), `change` (a value was chosen,
+  or a slider let go), `input` (a slider with `live`, while it moves, at most 20 a second; a text
+  field, as it is typed, after a short pause) or `submit` (Return in a text field).
+- The values the user sets are kept by rustyfiles: a slider moves at once, without waiting for the
+  program. The program only answers with what follows from them.
+- A program can run work and show it in Status Center:
+  `{"type":"task","id":"save-1","title":"Saving 3 copies"}` starts a card,
+  `{"type":"task","id":"save-1","done":1,"total":3}` moves it, and
+  `{"type":"task","id":"save-1","end":"ok"}` (or `"error"` with a `"message"`, or `"cancelled"`)
+  ends it. Stopping the card sends `{"type":"event","id":"save-1","kind":"cancel"}`.
+  `{"type":"created","path":"…"}` selects a file it made once the folder is listed again.
+
+**The controls.** Every control may have `id` (needed for events and updates), `enabled`
+(default true) and `tooltip`.
+
+| `type` | Properties | Events |
+| --- | --- | --- |
+| `column`, `row` | `children`, `spacing` (8). In a row, a control can have `width` (points) or `flex` (its share of the room left). | |
+| `spacer` | `size`; without it, in a row, it takes the room left (push a button to the right) | |
+| `divider` | | |
+| `text` | `text`, `style` (`heading`, `title`, `secondary`, `caption`), `tone` (`ok`, `warning`, `error`) | |
+| `keyValue` | `label`, `value`, `tone`, `help` (a ? that shows the text) | |
+| `button` | `title`, `style` (`primary`) | `click` |
+| `slider` | `label`, `min`, `max`, `step`, `value`, `format` (`"{value} %"`, shown beside the label), `live` | `input` while it moves (with `live`), `change` when let go |
+| `stepper` | `label`, `min`, `max`, `step`, `value`, `format` | `change` |
+| `textField` | `value`, `placeholder` | `input`, `change`, `submit` |
+| `checkbox` | `title`, `value` (true/false) | `change` |
+| `dropdown` | `value`, `options` `[{id,title}]` or `groups` `[{title,options}]` | `change` with the option's id |
+| `segmented` | `value`, `options` `[{id,title}]` | `change` with the option's id |
+| `progress` | `value` 0…1; without it, it spins | |
+| `image` | `icon` (an [icon](#icons) name, `tone`) or `path` (a picture, shown as a thumbnail made off the main thread), `size`, `height` | |
+| `list` | `items` `[{id,title,detail,icon}]`, `value` (the chosen id) | `change` with the row's id |
+
+**What rustyfiles holds a panel to**, so that no package can make the window slow:
+
+- The program starts only when the panel is shown. A panel that is hidden (folded, or another
+  file selected) has its program ended after 30 seconds, unless a task of it is
+  still running; shown again, it starts again and is told the context first.
+- Turning the package off, removing it or quitting rustyfiles ends the program.
+- At most 300 controls in a panel, and 256 KB in one line. A panel over a limit is stopped and
+  says why.
+- rustyfiles reads and writes the program's lines off its main thread, and draws at most once a
+  frame however fast `view` lines come.
+- A program that crashes takes only its own panel down: the panel shows the last lines of
+  stderr and a **Start again** button.
+- Pictures from `image` are made into thumbnails off the main thread, at most 512 pixels.
+
+**The program's side.** It must answer `context` and `event` lines quickly (a `view` within 200
+ms, an `update` within 50 ms), do slow work on a thread of its own and report it as a task, use no
+CPU while nothing happens (wait on stdin, never poll), and end when its stdin closes. rustyfiles
+ends it with `SIGTERM` when stdin closing was not enough: remove any half-written file then.
+See [`hello-world/bin/hello-panel`](hello-world/bin/hello-panel) (a shell script) and
+[`image-resizer`](image-resizer) (Swift).
+
+### webPanels: a web page, for your own packages only
+
+```json
+{ "id": "selection", "title": "Web panel", "icon": "globe", "place": "details",
+  "html": "panel.html", "height": 160 }
+```
+
+A web panel shows an HTML page of the package in a panel. It costs much more than a native panel
+(a web view and a process of its own, some 40 MB or more), so **only a package installed from
+Local packages can have one**: rustyfiles refuses to install a package with `webPanels` from this
+repository's Marketplace, and this repository does not take them. Use it for a tool of your own,
+or to try an idea before making it a native panel.
+
+- `place`, `fileTypes` and `multiple` are as for `panels`; `html` is the page, inside the
+  package; `height` is the panel's height until the page sets one (200).
+- The page can read only the package's own folder, and cannot go to any other page.
+- It is made when the panel is shown and released 30 seconds after it is hidden.
+- The page has `window.rustyfiles`:
+  - `onContext(fn)`: `fn({folder, selection, count, appearance})` now and on every change;
+  - `run(program, args)`: runs a program of the package on the selection, as an action with
+    a Status Center card (`{paths}` and `{folder}` work in `args`);
+  - `setHeight(points)`: the panel's height, 40 to 800.
+
+[`examples/web-panel`](examples/web-panel) is a complete one: put it in Local packages to try it.
+
 ### Icons
 
 An `icon` is a [Lucide](https://lucide.dev) name, such as `list`, `image-minus` or `video`.
@@ -344,12 +473,14 @@ failed update leaves the old version working. The install is refused when:
 
 - `id` or `version` holds characters other than `a-z 0-9 . - _`, or starts with a dot;
 - `minAppVersion` is newer than rustyfiles;
+- it has `webPanels` and does not come from Local packages;
+- a panel's `place` is not `sidebar` or `details`, or a web panel's `html` is not in the package;
 - a `program` is missing, cannot be run, or points outside the package (an absolute path, `..`,
   or a link that leads out);
 - the files are not the id and version that were listed.
 
 An update keeps the package on or off as it was. Turning a package off hides what it adds and
-ends its filter programs. Uninstalling removes its files. Files that its programs made are kept.
+ends its filter and panel programs. Uninstalling removes its files. Files that its programs made are kept.
 
 To release a new version, raise `version`, add its notes at the top of `changes`, and put the new
 folder or zip in Local packages, or publish it here (see
@@ -376,6 +507,8 @@ Settings › Marketplace (1).
 - File names with spaces, quotes and non-English letters work: `"…"` and `\` in JSON are escaped.
 - The icons are in `macos/icons.txt`.
 - The zip keeps the programs' execute permission.
+- For a pull request here: the rules in [CONTRIBUTING.md](CONTRIBUTING.md), and `./check.sh`
+  passes.
 
 ## Building the packages here
 
@@ -387,7 +520,8 @@ RF_UNIVERSAL=1 ./build.sh  # for Apple silicon and Intel
 
 The script takes every folder here that has a `package.json`. A folder with a `Package.swift` is
 built with SwiftPM, and the programs its manifest names are copied into `bin/`; any other folder
-(such as `hello-world`) is taken as it is. Each package is zipped as `<id>-<version>.zip` into the
+(such as `hello-world`) is taken as it is. The `examples` folder is not built: its packages are
+for Local packages only. Each package is zipped as `<id>-<version>.zip` into the
 folder. They then show up under **Available** in Settings › Marketplace in rustyfiles. When
 the folder has several versions of a package, the newest is offered.
 
@@ -413,5 +547,6 @@ higher `version` (and a line in `changes`). It needs `gh`, signed in with write 
 ## Sharing your package
 
 Open a pull request that adds your package's folder here, with its source (not only a binary),
-a `description` that says what it adds and where, and a line in the table above. Go through
-[Before you share a package](#before-you-share-a-package) first.
+a `description` that says what it adds and where, and a line in the table above. The rules a
+package must keep to (speed, memory, what it may touch) and how they are checked are in
+[CONTRIBUTING.md](CONTRIBUTING.md); `./check.sh` checks what can be checked by a script.
