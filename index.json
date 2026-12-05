@@ -20,8 +20,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/extension-filter-0.3.0/extension-filter-0.3.0.zip",
-      "sha256": "af81127cf5a26214f595380cea622bc010c040a7a5621d84b5236eba14a787ff",
-      "size": 80605
+      "sha256": "750c9cfd357111fcdbb67f0efdf8e968ca3b41273ab2f4ba8581b55ef322dee3",
+      "size": 68947
     },
     {
       "manifest": {
@@ -113,8 +113,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/finder-quick-actions-0.3.0/finder-quick-actions-0.3.0.zip",
-      "sha256": "bfe12766a0a068ca971b33dbfc22b7dc6d32188a7a275429db875be14d5df6bc",
-      "size": 54383
+      "sha256": "2eb2eafdf951401df3972b01f2ea5777409d19d07a7e6e8c1d2205e87e8eb2cb",
+      "size": 42861
     },
     {
       "manifest": {
@@ -411,8 +411,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.0/image-converter-0.1.0.zip",
-      "sha256": "7a2676d25d01e03ec8df292a9649fbc765e9eea868de8103356bccf208f1f3b5",
-      "size": 73427
+      "sha256": "15729d6bb5ed625688ef4c199cad8107877b8241db0a56f9bc979fe5fcec2218",
+      "size": 57659
     },
     {
       "manifest": {
@@ -519,8 +519,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/mesh-repair-0.4.0/mesh-repair-0.4.0.zip",
-      "sha256": "5e27a0b8b8ab1a07e9cf0a732bf46b4d65ccebfb1dcd4aa0356c716e0f81b1ef",
-      "size": 398681
+      "sha256": "47d78eddea9d1474cf6a1c7bc63bf06cf6002e9fe3be2d38da9b90b55491b086",
+      "size": 329559
     },
     {
       "manifest": {
@@ -694,8 +694,8 @@
         }
       },
       "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/video-encoder-0.1.0/video-encoder-0.1.0.zip",
-      "sha256": "d3fffddb416caf30a0415ea67a8b67a2e432b67ca572133fdf12c1af4fd2b8b7",
-      "size": 163647
+      "sha256": "8060d6998a05e0090534923a6b5d43525104339c24aa886a485d9ff87b1d2b54",
+      "size": 122255
     }
   ]
 }
