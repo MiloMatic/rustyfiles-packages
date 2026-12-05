@@ -1,0 +1,86 @@
+{
+  "id": "image-converter",
+  "name": "Image converter",
+  "version": "0.1.0",
+  "description": "A Convert image section in the details pane for the selected pictures: ready-made sizes for social media, Facebook, Instagram, LinkedIn, X and YouTube, for the web and mail, and formats such as JPEG, PNG, HEIC and AVIF. The new picture is put beside the original, which is never changed. Uses the Mac's own image writer.",
+  "author": "rustyfiles",
+  "minAppVersion": "0.1.0",
+  "contributes": {
+    "detailSections": [
+      {
+        "id": "convert",
+        "title": "Convert image",
+        "icon": "image",
+        "fileTypes": ["public.image"],
+        "multiple": true,
+        "button": "Convert",
+        "program": "bin/image-converter",
+        "args": ["convert", "{choice}", "{paths}"],
+        "choices": [
+          { "title": "Social media", "options": [
+            { "id": "social", "title": "Best for social media",
+              "detail": "Keeps the picture's shape, at most 2048 pixels · JPEG, sRGB · place and camera left out" },
+            { "id": "social-9x16", "title": "Vertical 9:16 (Stories, Reels)",
+              "detail": "1080 × 1920 · the middle is kept, the sides are cut off · JPEG" },
+            { "id": "social-4x5", "title": "Portrait 4:5 (feed)",
+              "detail": "1080 × 1350 · the middle is kept · JPEG" },
+            { "id": "social-1x1", "title": "Square 1:1",
+              "detail": "1080 × 1080 · the middle is kept · JPEG" },
+            { "id": "social-16x9", "title": "Landscape 16:9",
+              "detail": "1920 × 1080 · the middle is kept · JPEG" }
+          ]},
+          { "title": "Facebook", "options": [
+            { "id": "facebook-post", "title": "Facebook post",
+              "detail": "Keeps the picture's shape, at most 2048 pixels · JPEG" },
+            { "id": "facebook-story", "title": "Facebook Story",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · JPEG" },
+            { "id": "facebook-cover", "title": "Facebook cover photo",
+              "detail": "1640 × 624 · the middle is kept · JPEG" }
+          ]},
+          { "title": "Instagram", "options": [
+            { "id": "instagram-3x4", "title": "Instagram post 3:4",
+              "detail": "1080 × 1440, the shape of the profile grid · the middle is kept · JPEG" },
+            { "id": "instagram-4x5", "title": "Instagram post 4:5",
+              "detail": "1080 × 1350 · the middle is kept · JPEG" },
+            { "id": "instagram-1x1", "title": "Instagram post 1:1",
+              "detail": "1080 × 1080 · the middle is kept · JPEG" },
+            { "id": "instagram-story", "title": "Instagram Story",
+              "detail": "1080 × 1920 (9:16) · the middle is kept · JPEG" }
+          ]},
+          { "title": "LinkedIn, X and YouTube", "options": [
+            { "id": "linkedin-post", "title": "LinkedIn post",
+              "detail": "1200 × 1200 · the middle is kept · JPEG" },
+            { "id": "linkedin-banner", "title": "LinkedIn banner",
+              "detail": "1584 × 396 · the middle is kept · JPEG" },
+            { "id": "x-post", "title": "X (Twitter) post",
+              "detail": "1600 × 900 (16:9) · the middle is kept · JPEG under 5 MB" },
+            { "id": "x-header", "title": "X header",
+              "detail": "1500 × 500 · the middle is kept · JPEG" },
+            { "id": "youtube-thumbnail", "title": "YouTube thumbnail",
+              "detail": "1280 × 720 · the middle is kept · JPEG under 2 MB" },
+            { "id": "youtube-banner", "title": "YouTube channel banner",
+              "detail": "2560 × 1440 · keep what matters in the middle 1546 × 423 · JPEG under 6 MB" }
+          ]},
+          { "title": "Web and mail", "options": [
+            { "id": "link-preview", "title": "Link preview (Open Graph)",
+              "detail": "1200 × 630, the picture shown when a link is shared · the middle is kept · JPEG" },
+            { "id": "web", "title": "For a web page",
+              "detail": "Keeps the picture's shape, at most 2560 pixels · JPEG, sRGB · place and camera left out" },
+            { "id": "mail", "title": "Small, for mail and messages",
+              "detail": "At most 1600 pixels · JPEG under 1 MB · place and camera left out" }
+          ]},
+          { "title": "Formats", "options": [
+            { "id": "jpeg", "title": "JPEG (opens everywhere)",
+              "detail": "Same size and colours · see-through parts become white" },
+            { "id": "png", "title": "PNG (lossless)",
+              "detail": "Same size and colours, nothing lost · keeps transparency · large files" },
+            { "id": "heic", "title": "HEIC (smaller file)",
+              "detail": "Same size and colours, about half the size of JPEG · Apple devices and newer Windows" },
+            { "id": "avif", "title": "AVIF (smallest, for the web)",
+              "detail": "Same size and colours · every current browser shows it" }
+          ]}
+        ]
+      }
+    ]
+  }
+}
