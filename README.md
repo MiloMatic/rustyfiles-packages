@@ -22,8 +22,10 @@ The packages in this repository are listed under **Available** in Settings › M
 click **Install**. A package from somewhere else, or one you are making:
 
 1. Get the package as a folder or a `.zip`.
-2. Put it in the packages folder, `~/Library/Application Support/rustyfiles/marketplace/source/`.
-   **Open packages folder** in Settings › Marketplace opens it.
+2. Put it in the folder for your own packages,
+   `~/Library/Application Support/rustyfiles/marketplace/source/`. **Open folder for your own
+   packages** in Settings › Marketplace opens it. (Packages from this repository are never put
+   there: Install puts them straight into rustyfiles' `installed/` folder.)
 3. It shows up under **Available** in Settings › Marketplace: click **Install**.
 
 Nothing a package adds shows up or runs until it is installed. A package's programs run as you, so
@@ -103,7 +105,7 @@ hello-world/
    printf '%s\n' '{"type":"folder","entries":[]}' '{"type":"select","ids":["text"]}' | bin/hello-filter
    ```
 
-4. Put the folder in the packages folder; it shows up under **Available**: click **Install** (see
+4. Put the folder in the folder for your own packages; it shows up under **Available**: click **Install** (see
    [Trying a package](#trying-a-package) to keep your own settings out of it).
 
 After that, write the programs in whatever you like: a Swift tool, a Python script, a binary.
@@ -146,7 +148,7 @@ my-package/
 
 To share a package, zip the folder. The zip may have `package.json` at its top, or a single
 folder that has it. Put the folder or the `.zip` in
-`~/Library/Application Support/rustyfiles/marketplace/source/` (the packages folder); it shows up
+`~/Library/Application Support/rustyfiles/marketplace/source/` (the folder for your own packages); it shows up
 under **Available** at once. When that folder has more than one version of a package, the newest
 is offered.
 
@@ -350,7 +352,7 @@ An update keeps the package on or off as it was. Turning a package off hides wha
 ends its filter programs. Uninstalling removes its files. Files that its programs made are kept.
 
 To release a new version, raise `version`, add its notes at the top of `changes`, and put the new
-folder or zip in the packages folder, or publish it here (see
+folder or zip in the folder for your own packages, or publish it here (see
 [Publishing](#publishing-for-the-maintainers-of-this-repository)). The user then sees **Update to x**, **What's new**, and
 Settings › Marketplace (1).
 
@@ -362,7 +364,7 @@ Settings › Marketplace (1).
   `RF_MARKETPLACE_DIR=<an empty folder>`. It then uses `<folder>/source` and `<folder>/installed`
   instead of the ones in Application Support.
 - After changing an installed package, raise its `version` (or uninstall it and install it again):
-  rustyfiles runs the installed copy, not the one in the packages folder.
+  rustyfiles runs the installed copy, not the one in the folder for your own packages.
 
 ### Before you share a package
 
