@@ -44,7 +44,6 @@ gets **Update** and **What's new**.
 | `extension-filter` | Lets you filter by file type, with a dropdown of the file types in the current folder |
 | `video-encoder` | A simple way to encode videos to formats optimised for social media |
 | `image-converter` | A simple way to convert images to formats optimised for social media |
-| `image-resizer` | A **Resize** panel in the details pane for pictures: sliders for the size and the quality, the new size and file size as you move them, and a button that saves a copy |
 | `mesh-repair` | **3D Mesh repair**: a **Mesh check** section for one STL or 3MF file that lists what is wrong with the mesh, and **Fix issues**, which saves a repaired copy |
 
 The Video encoder package uses AVFoundation, so the Mac's own hardware encoders do the work and
@@ -116,8 +115,8 @@ hello-world/
 After that, write the programs in whatever you like: a Swift tool, a Python script, a binary.
 The packages in this repository are written in Swift and are complete examples of each kind of
 contribution: `finder-quick-actions` (actions), `extension-filter` (a filter), `video-encoder`
-and `image-converter` (cards with choices), `mesh-repair` (a card with a report and a checkbox),
-`image-resizer` (a panel with sliders and a live estimate).
+and `image-converter` (cards with choices), `mesh-repair` (a card with a report and a checkbox). [`examples/image-resizer`](examples/image-resizer)
+is an example of a panel in Swift (sliders and a live estimate); it is not in the Marketplace.
 
 A package that needs more than a card's one dropdown and one button makes a
 [panel](#panels-controls-of-your-own-in-the-sidebar-or-the-details-pane): it describes its controls
@@ -431,7 +430,7 @@ ms, an `update` within 50 ms), do slow work on a thread of its own and report it
 CPU while nothing happens (wait on stdin, never poll), and end when its stdin closes. rustyfiles
 ends it with `SIGTERM` when stdin closing was not enough: remove any half-written file then.
 See [`hello-world/bin/hello-panel`](hello-world/bin/hello-panel) (a shell script) and
-[`image-resizer`](image-resizer) (Swift).
+[`examples/image-resizer`](examples/image-resizer) (Swift).
 
 ### webPanels: a web page, for your own packages only
 

@@ -416,45 +416,6 @@
     },
     {
       "manifest": {
-        "id": "image-resizer",
-        "name": "Image resizer",
-        "version": "0.1.0",
-        "description": "A Resize panel in the details pane for the selected pictures: sliders for the size and the quality, the new size and file size as you move them, and a button that saves a copy beside the original, which is never changed.",
-        "author": "rustyfiles-packages",
-        "minAppVersion": "0.1.0",
-        "changes": [
-          {
-            "version": "0.1.0",
-            "notes": [
-              "The first version."
-            ]
-          }
-        ],
-        "contributes": {
-          "panels": [
-            {
-              "id": "resize",
-              "title": "Resize",
-              "icon": "image-down",
-              "place": "details",
-              "fileTypes": [
-                "public.image"
-              ],
-              "multiple": true,
-              "program": "bin/image-resizer",
-              "args": [
-                "panel"
-              ]
-            }
-          ]
-        }
-      },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-resizer-0.1.0/image-resizer-0.1.0.zip",
-      "sha256": "63ef3fb34ebe5076af807bfec96c780ddaa4e08288b435011e0a63daf0e7db1f",
-      "size": 70845
-    },
-    {
-      "manifest": {
         "id": "mesh-repair",
         "name": "3D Mesh repair",
         "version": "0.4.0",
