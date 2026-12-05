@@ -1,0 +1,647 @@
+{
+  "packages": [
+    {
+      "manifest": {
+        "id": "extension-filter",
+        "name": "Extension filter",
+        "version": "0.3.0",
+        "description": "A Types dropdown in the command bar: show only the extensions you tick, grouped by kind (Images, Videos, …), with how many of each the folder has.",
+        "author": "MiloMatic",
+        "minAppVersion": "0.1.0",
+        "contributes": {
+          "toolbarFilters": [
+            {
+              "id": "types",
+              "title": "Types",
+              "icon": "funnel",
+              "program": "bin/extension-filter"
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/extension-filter-0.3.0/extension-filter-0.3.0.zip",
+      "sha256": "4badbe7a1c9eafb81ecaedd5d4eb160886d74cca1affac2b0c05cce0fcb8cb67",
+      "size": 80606
+    },
+    {
+      "manifest": {
+        "id": "finder-quick-actions",
+        "name": "Finder Quick Actions",
+        "version": "0.3.0",
+        "description": "The picture actions of Finder's Quick Actions that macOS keeps for Finder: Create PDF, Convert Image (to PNG, JPEG or HEIC) and Remove Background. The originals are never changed.",
+        "author": "MiloMatic",
+        "minAppVersion": "0.1.0",
+        "contributes": {
+          "contextActions": [
+            {
+              "id": "pdf",
+              "title": "Create PDF",
+              "icon": "file-image",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/quick-actions",
+              "args": [
+                "pdf",
+                "{paths}"
+              ]
+            },
+            {
+              "id": "to-png",
+              "title": "PNG",
+              "submenu": "Convert Image",
+              "icon": "image-down",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/quick-actions",
+              "args": [
+                "convert",
+                "png",
+                "{paths}"
+              ]
+            },
+            {
+              "id": "to-jpeg",
+              "title": "JPEG",
+              "submenu": "Convert Image",
+              "icon": "image-down",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/quick-actions",
+              "args": [
+                "convert",
+                "jpeg",
+                "{paths}"
+              ]
+            },
+            {
+              "id": "to-heic",
+              "title": "HEIC",
+              "submenu": "Convert Image",
+              "icon": "image-down",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/quick-actions",
+              "args": [
+                "convert",
+                "heic",
+                "{paths}"
+              ]
+            },
+            {
+              "id": "remove-bg",
+              "title": "Remove Background",
+              "icon": "image-minus",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "program": "bin/quick-actions",
+              "args": [
+                "remove-bg",
+                "{paths}"
+              ]
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/finder-quick-actions-0.3.0/finder-quick-actions-0.3.0.zip",
+      "sha256": "d5c073548730a222a17ad33aff4a96edf05799a10443abbdae3958277c4d52e1",
+      "size": 54383
+    },
+    {
+      "manifest": {
+        "id": "hello-world",
+        "name": "Hello World",
+        "version": "0.1.0",
+        "description": "A starting point for your own package: a Say Hello action in the Quick Actions menu, a Hello World card in the details pane and a Hello dropdown in the command bar, all shell scripts.",
+        "author": "rustyfiles-packages",
+        "minAppVersion": "0.1.0",
+        "changes": [
+          {
+            "version": "0.1.0",
+            "notes": [
+              "The first version."
+            ]
+          }
+        ],
+        "contributes": {
+          "contextActions": [
+            {
+              "id": "say-hello",
+              "title": "Say Hello",
+              "icon": "sparkles",
+              "multiple": true,
+              "program": "bin/hello",
+              "args": [
+                "action",
+                "{paths}"
+              ]
+            }
+          ],
+          "detailSections": [
+            {
+              "id": "hello",
+              "title": "Hello World",
+              "icon": "sparkles",
+              "multiple": true,
+              "button": "Say hello",
+              "program": "bin/hello",
+              "args": [
+                "card",
+                "{choice}",
+                "{toggle}",
+                "{paths}"
+              ],
+              "choices": [
+                {
+                  "title": "Language",
+                  "options": [
+                    {
+                      "id": "en",
+                      "title": "English",
+                      "detail": "Hello, world!"
+                    },
+                    {
+                      "id": "da",
+                      "title": "Dansk",
+                      "detail": "Hej, verden!"
+                    },
+                    {
+                      "id": "tr",
+                      "title": "Türkçe",
+                      "detail": "Merhaba, dünya!"
+                    }
+                  ]
+                }
+              ],
+              "toggle": {
+                "title": "Shout",
+                "value": "--shout"
+              },
+              "report": {
+                "program": "bin/hello",
+                "args": [
+                  "report",
+                  "{paths}"
+                ]
+              }
+            }
+          ],
+          "toolbarFilters": [
+            {
+              "id": "hello-filter",
+              "title": "Hello",
+              "icon": "funnel",
+              "program": "bin/hello-filter"
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/hello-world-0.1.0/hello-world-0.1.0.zip",
+      "sha256": "c06d84a6f0dc6edb50c182d217e824aaee369eb0c67cc2f23751c368cb3550c7",
+      "size": 3360
+    },
+    {
+      "manifest": {
+        "id": "image-converter",
+        "name": "Image converter",
+        "version": "0.1.0",
+        "description": "A Convert image section in the details pane for the selected pictures: ready-made sizes for social media, Facebook, Instagram, LinkedIn, X and YouTube, for the web and mail, and formats such as JPEG, PNG, HEIC and AVIF. The new picture is put beside the original, which is never changed. Uses the Mac's own image writer.",
+        "author": "MiloMatic",
+        "minAppVersion": "0.1.0",
+        "contributes": {
+          "detailSections": [
+            {
+              "id": "convert",
+              "title": "Convert image",
+              "icon": "image",
+              "fileTypes": [
+                "public.image"
+              ],
+              "multiple": true,
+              "button": "Convert",
+              "program": "bin/image-converter",
+              "args": [
+                "convert",
+                "{choice}",
+                "{paths}"
+              ],
+              "choices": [
+                {
+                  "title": "Social media",
+                  "options": [
+                    {
+                      "id": "social",
+                      "title": "Best for social media",
+                      "detail": "Keeps the picture's shape, at most 2048 pixels · JPEG, sRGB · place and camera left out"
+                    },
+                    {
+                      "id": "social-9x16",
+                      "title": "Vertical 9:16 (Stories, Reels)",
+                      "detail": "1080 × 1920 · the middle is kept, the sides are cut off · JPEG"
+                    },
+                    {
+                      "id": "social-4x5",
+                      "title": "Portrait 4:5 (feed)",
+                      "detail": "1080 × 1350 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "social-1x1",
+                      "title": "Square 1:1",
+                      "detail": "1080 × 1080 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "social-16x9",
+                      "title": "Landscape 16:9",
+                      "detail": "1920 × 1080 · the middle is kept · JPEG"
+                    }
+                  ]
+                },
+                {
+                  "title": "Facebook",
+                  "options": [
+                    {
+                      "id": "facebook-post",
+                      "title": "Facebook post",
+                      "detail": "Keeps the picture's shape, at most 2048 pixels · JPEG"
+                    },
+                    {
+                      "id": "facebook-story",
+                      "title": "Facebook Story",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "facebook-cover",
+                      "title": "Facebook cover photo",
+                      "detail": "1640 × 624 · the middle is kept · JPEG"
+                    }
+                  ]
+                },
+                {
+                  "title": "Instagram",
+                  "options": [
+                    {
+                      "id": "instagram-3x4",
+                      "title": "Instagram post 3:4",
+                      "detail": "1080 × 1440, the shape of the profile grid · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "instagram-4x5",
+                      "title": "Instagram post 4:5",
+                      "detail": "1080 × 1350 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "instagram-1x1",
+                      "title": "Instagram post 1:1",
+                      "detail": "1080 × 1080 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "instagram-story",
+                      "title": "Instagram Story",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · JPEG"
+                    }
+                  ]
+                },
+                {
+                  "title": "LinkedIn, X and YouTube",
+                  "options": [
+                    {
+                      "id": "linkedin-post",
+                      "title": "LinkedIn post",
+                      "detail": "1200 × 1200 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "linkedin-banner",
+                      "title": "LinkedIn banner",
+                      "detail": "1584 × 396 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "x-post",
+                      "title": "X (Twitter) post",
+                      "detail": "1600 × 900 (16:9) · the middle is kept · JPEG under 5 MB"
+                    },
+                    {
+                      "id": "x-header",
+                      "title": "X header",
+                      "detail": "1500 × 500 · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "youtube-thumbnail",
+                      "title": "YouTube thumbnail",
+                      "detail": "1280 × 720 · the middle is kept · JPEG under 2 MB"
+                    },
+                    {
+                      "id": "youtube-banner",
+                      "title": "YouTube channel banner",
+                      "detail": "2560 × 1440 · keep what matters in the middle 1546 × 423 · JPEG under 6 MB"
+                    }
+                  ]
+                },
+                {
+                  "title": "Web and mail",
+                  "options": [
+                    {
+                      "id": "link-preview",
+                      "title": "Link preview (Open Graph)",
+                      "detail": "1200 × 630, the picture shown when a link is shared · the middle is kept · JPEG"
+                    },
+                    {
+                      "id": "web",
+                      "title": "For a web page",
+                      "detail": "Keeps the picture's shape, at most 2560 pixels · JPEG, sRGB · place and camera left out"
+                    },
+                    {
+                      "id": "mail",
+                      "title": "Small, for mail and messages",
+                      "detail": "At most 1600 pixels · JPEG under 1 MB · place and camera left out"
+                    }
+                  ]
+                },
+                {
+                  "title": "Formats",
+                  "options": [
+                    {
+                      "id": "jpeg",
+                      "title": "JPEG (opens everywhere)",
+                      "detail": "Same size and colours · see-through parts become white"
+                    },
+                    {
+                      "id": "png",
+                      "title": "PNG (lossless)",
+                      "detail": "Same size and colours, nothing lost · keeps transparency · large files"
+                    },
+                    {
+                      "id": "heic",
+                      "title": "HEIC (smaller file)",
+                      "detail": "Same size and colours, about half the size of JPEG · Apple devices and newer Windows"
+                    },
+                    {
+                      "id": "avif",
+                      "title": "AVIF (smallest, for the web)",
+                      "detail": "Same size and colours · every current browser shows it"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.0/image-converter-0.1.0.zip",
+      "sha256": "e698b2d416559686df85ffd702972bda2bc3dba3d125f7eb8e4c7383488d8731",
+      "size": 73429
+    },
+    {
+      "manifest": {
+        "id": "mesh-repair",
+        "name": "3D Mesh repair",
+        "version": "0.4.0",
+        "description": "A Mesh check section in the details pane for one STL or 3MF file: it finds holes, non-manifold edges and vertices, flipped faces, inside-out shells, degenerate and duplicate faces, and shows self-intersections and overlapping shells. Fix issues saves a repaired copy beside the file, or repairs the file itself when Replace file is ticked; in a 3MF only the meshes change.",
+        "author": "MiloMatic",
+        "minAppVersion": "0.1.0",
+        "changes": [
+          {
+            "version": "0.4.0",
+            "notes": [
+              "Replace file: Fix issues can repair the file itself instead of saving a copy beside it."
+            ]
+          },
+          {
+            "version": "0.3.0",
+            "notes": [
+              "Self-intersecting faces and overlapping shells are listed under Mesh, with a ? that explains why they do not matter for 3D printing."
+            ]
+          },
+          {
+            "version": "0.2.0",
+            "notes": [
+              "Closes seams between parts that only touch, removes flat shells and fixes the rounding errors an STL gets when it is saved."
+            ]
+          }
+        ],
+        "contributes": {
+          "detailSections": [
+            {
+              "id": "check",
+              "title": "Mesh check",
+              "icon": "wrench",
+              "fileTypes": [
+                "public.standard-tesselated-geometry-format",
+                "public.3mf",
+                "org.3mf.3mf",
+                "com.microsoft.3mf",
+                "com.bambulab.3mf",
+                "com.trice3d.3mf"
+              ],
+              "multiple": false,
+              "button": "Fix issues",
+              "program": "bin/mesh-repair",
+              "args": [
+                "repair",
+                "{toggle}",
+                "{paths}"
+              ],
+              "toggle": {
+                "title": "Replace file",
+                "value": "--replace"
+              },
+              "report": {
+                "program": "bin/mesh-repair",
+                "args": [
+                  "report",
+                  "{paths}"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/mesh-repair-0.4.0/mesh-repair-0.4.0.zip",
+      "sha256": "b43f07fe603d7eb81c327e95e2eda0edbe19dae1f89a3c94bb23af96a51ed64b",
+      "size": 398683
+    },
+    {
+      "manifest": {
+        "id": "video-encoder",
+        "name": "Video encoder",
+        "version": "0.1.0",
+        "description": "An Encode video section in the details pane for the selected videos: ready-made settings for social media, Facebook, Instagram, TikTok, YouTube, LinkedIn and X, and formats such as H.264, HEVC, ProRes, M4A and GIF. The new file is put beside the original, which is never changed. Uses the Mac's own encoders.",
+        "author": "MiloMatic",
+        "minAppVersion": "0.1.0",
+        "contributes": {
+          "detailSections": [
+            {
+              "id": "encode",
+              "title": "Encode video",
+              "icon": "video",
+              "fileTypes": [
+                "public.movie"
+              ],
+              "multiple": true,
+              "button": "Encode",
+              "program": "bin/video-encoder",
+              "args": [
+                "encode",
+                "{choice}",
+                "{paths}"
+              ],
+              "choices": [
+                {
+                  "title": "Social media",
+                  "options": [
+                    {
+                      "id": "social",
+                      "title": "Best for social media",
+                      "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC · about 10 Mbit/s"
+                    },
+                    {
+                      "id": "social-9x16",
+                      "title": "Vertical 9:16 (Reels, Stories, TikTok, Shorts)",
+                      "detail": "1080 × 1920 · the middle is kept, the sides are cut off · H.264, AAC"
+                    },
+                    {
+                      "id": "social-4x5",
+                      "title": "Portrait 4:5 (feed)",
+                      "detail": "1080 × 1350 · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "social-1x1",
+                      "title": "Square 1:1",
+                      "detail": "1080 × 1080 · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "social-16x9",
+                      "title": "Landscape 16:9",
+                      "detail": "1920 × 1080 · the middle is kept · H.264, AAC"
+                    }
+                  ]
+                },
+                {
+                  "title": "Facebook",
+                  "options": [
+                    {
+                      "id": "facebook-feed",
+                      "title": "Facebook post",
+                      "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC"
+                    },
+                    {
+                      "id": "facebook-reel",
+                      "title": "Facebook Reel / Story",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC"
+                    }
+                  ]
+                },
+                {
+                  "title": "Instagram",
+                  "options": [
+                    {
+                      "id": "instagram-reel",
+                      "title": "Instagram Reel / Story",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "instagram-feed",
+                      "title": "Instagram post 4:5",
+                      "detail": "1080 × 1350 · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "instagram-square",
+                      "title": "Instagram post 1:1",
+                      "detail": "1080 × 1080 · the middle is kept · H.264, AAC"
+                    }
+                  ]
+                },
+                {
+                  "title": "TikTok and YouTube",
+                  "options": [
+                    {
+                      "id": "tiktok",
+                      "title": "TikTok",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "youtube-shorts",
+                      "title": "YouTube Shorts",
+                      "detail": "1080 × 1920 (9:16) · the middle is kept · H.264, AAC"
+                    },
+                    {
+                      "id": "youtube-1080",
+                      "title": "YouTube 1080p",
+                      "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264 about 16 Mbit/s, AAC 192 kbit/s"
+                    },
+                    {
+                      "id": "youtube-4k",
+                      "title": "YouTube 4K",
+                      "detail": "Keeps the video's shape, at most 3840 × 2160 (never made larger) · H.264 about 45 Mbit/s"
+                    }
+                  ]
+                },
+                {
+                  "title": "LinkedIn and X",
+                  "options": [
+                    {
+                      "id": "linkedin",
+                      "title": "LinkedIn",
+                      "detail": "Keeps the video's shape, at most 1920 × 1080 · H.264, AAC"
+                    },
+                    {
+                      "id": "x",
+                      "title": "X (Twitter)",
+                      "detail": "Keeps the video's shape, at most 1920 × 1200 · H.264, AAC"
+                    }
+                  ]
+                },
+                {
+                  "title": "Formats",
+                  "options": [
+                    {
+                      "id": "mp4-h264",
+                      "title": "MP4 · H.264 (plays everywhere)",
+                      "detail": "Same size and frame rate (at most 4K) · AAC sound"
+                    },
+                    {
+                      "id": "mp4-hevc",
+                      "title": "MP4 · HEVC (smaller file)",
+                      "detail": "Same size and frame rate, about half the size of H.264 · plays on newer devices"
+                    },
+                    {
+                      "id": "mp4-720p",
+                      "title": "MP4 · 720p (small, for sending)",
+                      "detail": "At most 1280 × 720, 30 fps · H.264 about 3 Mbit/s"
+                    },
+                    {
+                      "id": "mov-prores",
+                      "title": "MOV · ProRes 422 (for editing)",
+                      "detail": "Same size and frame rate · large files that editing programs handle quickly"
+                    },
+                    {
+                      "id": "m4a",
+                      "title": "Sound only · M4A",
+                      "detail": "The sound as AAC, without the picture"
+                    },
+                    {
+                      "id": "gif",
+                      "title": "Animated GIF",
+                      "detail": "480 pixels wide, 10 frames a second, the first 15 seconds · no sound"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/video-encoder-0.1.0/video-encoder-0.1.0.zip",
+      "sha256": "70ad63b974eaa8dd3d6864400691ed4e42c37f11d872e48f647c5a219a109484",
+      "size": 163649
+    }
+  ]
+}
