@@ -3,7 +3,7 @@
   "name": "Image converter",
   "version": "0.1.0",
   "description": "A Convert image section in the details pane for the selected pictures: ready-made sizes for social media, Facebook, Instagram, LinkedIn, X and YouTube, for the web and mail, and formats such as JPEG, PNG, HEIC and AVIF. The new picture is put beside the original, which is never changed. Uses the Mac's own image writer.",
-  "author": "rustyfiles",
+  "author": "MiloMatic",
   "minAppVersion": "0.1.0",
   "contributes": {
     "detailSections": [

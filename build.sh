@@ -1,8 +1,8 @@
 #!/bin/bash
-# Builds every package in marketplace/ (a folder with package.json and a Swift package) and
+# Builds every package here (a folder with package.json and a Swift package) and
 # puts it, zipped, in the local source Settings › Marketplace lists. None of them is part of
 # rustyfiles: the app only has the Marketplace, and the user adds the packages.
-# usage: marketplace/build.sh [source folder]
+# usage: ./build.sh [source folder]
 #   default: $RF_MARKETPLACE_DIR/source, else ~/Library/Application Support/rustyfiles/marketplace/source
 set -euo pipefail
 cd "$(dirname "$0")"
