@@ -32,7 +32,7 @@ for pkg in */; do
         cp "$pkg/package.json" "$stage/"
         # every program the manifest names is a product of the Swift package, by its file name
         python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); c=m["contributes"]
-print("\n".join(sorted({a["program"] for k in ("contextActions","toolbarFilters","detailSections") for a in c.get(k, [])})))' "$pkg/package.json" |
+print("\n".join(sorted({a["program"] for k in ("contextActions","toolbarFilters","detailSections","panels") for a in c.get(k, [])})))' "$pkg/package.json" |
         while read -r program; do
             mkdir -p "$stage/$(dirname "$program")"
             cp "$bin/$(basename "$program")" "$stage/$program"
