@@ -39,9 +39,9 @@ gets **Update** and **What's new**.
 | --- | --- |
 | `hello-world` | A starting point for your own package: **Say Hello** in Quick Actions, a **Hello World** card in the details pane and a **Hello** dropdown in the command bar, all shell scripts |
 | `finder-quick-actions` | The picture Quick Actions macOS keeps for Finder: Create PDF, Convert Image (PNG, JPEG, HEIC), Remove Background |
-| `extension-filter` | A **Types** dropdown in the command bar that keeps the extensions you tick, grouped by kind: Images ▸ All, JPG, PNG; HTML |
-| `video-encoder` | An **Encode video** section in the details pane: ready-made settings for social media, Facebook, Instagram, TikTok, YouTube, LinkedIn and X, and formats (H.264, HEVC, 720p, ProRes, M4A, GIF) |
-| `image-converter` | A **Convert image** section in the details pane: ready-made sizes for social media, Facebook, Instagram, LinkedIn, X and YouTube, for the web and mail, and formats (JPEG, PNG, HEIC, AVIF) |
+| `extension-filter` | Lets you filter by file type, with a dropdown of the file types in the current folder |
+| `video-encoder` | A simple way to encode videos to formats optimised for social media |
+| `image-converter` | A simple way to convert images to formats optimised for social media |
 | `mesh-repair` | **3D Mesh repair**: a **Mesh check** section for one STL or 3MF file that lists what is wrong with the mesh, and **Fix issues**, which saves a repaired copy |
 
 The Video encoder package uses AVFoundation, so the Mac's own hardware encoders do the work and
