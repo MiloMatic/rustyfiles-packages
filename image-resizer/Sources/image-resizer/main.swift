@@ -262,5 +262,6 @@ while let line = readLine() {
     default: break
     }
 }
-// stdin closed: a save under way is finished first
+// stdin closed: what the state queue still has to send, and a save under way, are finished first
+queue.sync {}
 work.sync {}
