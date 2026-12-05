@@ -1,0 +1,38 @@
+#!/bin/sh
+# Hello World's sidebar panel: a slider, a line that says where it is, how many items are
+# selected, and a button. It keeps running while the panel is shown and talks JSON lines with
+# rustyfiles (README: "panels"). It only answers what rustyfiles sends, so it uses no CPU while
+# nothing happens, and it ends when its stdin closes.
+
+size=50
+count=0
+
+view() {
+    printf '%s\n' "{\"type\":\"view\",\"body\":[
+{\"type\":\"text\",\"text\":\"A panel made by a shell script.\",\"style\":\"secondary\"},
+{\"type\":\"slider\",\"id\":\"size\",\"label\":\"Size\",\"min\":0,\"max\":100,\"step\":1,\"value\":$size,\"format\":\"{value} %\",\"live\":true},
+{\"type\":\"text\",\"id\":\"said\",\"text\":\"The slider is at $size.\"},
+{\"type\":\"keyValue\",\"id\":\"count\",\"label\":\"Selected\",\"value\":\"$count\"},
+{\"type\":\"row\",\"children\":[{\"type\":\"spacer\"},{\"type\":\"button\",\"id\":\"reset\",\"title\":\"Reset\"}]}
+]}" | tr -d '\n'
+    printf '\n'
+}
+
+view
+while IFS= read -r line; do
+    case "$line" in
+    *'"type":"context"'*)
+        count=$(printf '%s' "$line" | sed -n 's/.*"count":\([0-9]*\).*/\1/p')
+        printf '{"type":"update","id":"count","props":{"value":"%s"}}\n' "${count:-0}"
+        ;;
+    *'"id":"size"'*)
+        size=$(printf '%s' "$line" | sed -n 's/.*"value":\([0-9.]*\).*/\1/p')
+        size=${size%.*}
+        printf '{"type":"update","id":"said","props":{"text":"The slider is at %s."}}\n' "$size"
+        ;;
+    *'"id":"reset"'*)
+        size=50
+        view
+        ;;
+    esac
+done
