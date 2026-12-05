@@ -118,7 +118,13 @@ if zips:
             for root, _, files in os.walk(tmp):
                 for f in files:
                     path = os.path.join(root, f)
-                    with open(path, "rb") as fh: head = fh.read(4)
+                    with open(path, "rb") as fh: data = fh.read()
+                    head = data[:4]
+                    # what is published must hold no personal data either: a program built with
+                    # debug symbols keeps the builder's paths (build.sh strips them)
+                    for rx, what in PERSONAL:
+                        hit = rx.search(data)
+                        if hit: bad(f"{name}: {os.path.relpath(path, tmp)}", f"has {what}: {hit.group(0)[:60].decode(errors='replace')}")
                     if head in BINARY:
                         archs = subprocess.run(["lipo", "-archs", path], capture_output=True, text=True).stdout.split()
                         if not {"arm64", "x86_64"} <= set(archs):

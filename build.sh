@@ -36,6 +36,11 @@ print("\n".join(sorted({a["program"] for k in ("contextActions","toolbarFilters"
         while read -r program; do
             mkdir -p "$stage/$(dirname "$program")"
             cp "$bin/$(basename "$program")" "$stage/$program"
+            # without debug symbols: they hold the paths of the machine it was built on (the
+            # builder's home folder), and the program does not need them. Stripping breaks the
+            # signature, so it is signed again (ad hoc, as the linker had done).
+            strip -S -x "$stage/$program"
+            codesign -f -s - "$stage/$program" 2>/dev/null
         done
     fi
     rm -f "$DEST/$id"-*.zip
