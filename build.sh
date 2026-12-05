@@ -23,7 +23,7 @@ for pkg in */; do
     echo "==> $id $version"
     stage="$(mktemp -d)/$id"
     if [ ! -f "$pkg/Package.swift" ]; then
-        # a package of scripts (hello-world): nothing to build, the folder is the package
+        # a package of scripts: nothing to build, the folder is the package
         ditto --norsrc --noextattr "$pkg" "$stage"
     else
         swift build --package-path "$pkg" -c release ${ARCH[@]+"${ARCH[@]}"}

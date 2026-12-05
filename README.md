@@ -12,7 +12,7 @@ the package's programs. No package comes with rustyfiles; every package is one t
 
 - [Adding a package to rustyfiles](#adding-a-package-to-rustyfiles)
 - [The packages](#the-packages)
-- [Making a package](#making-a-package): start from [`hello-world`](hello-world)
+- [Making a package](#making-a-package): start from [`examples/hello-world`](examples/hello-world)
 - [Rules for a pull request with a package](CONTRIBUTING.md)
 - [Building the packages here](#building-the-packages-here)
 - [Publishing](#publishing-for-the-maintainers-of-this-repository)
@@ -39,7 +39,6 @@ gets **Update** and **What's new**.
 
 | Package | What it adds |
 | --- | --- |
-| `hello-world` | A starting point for your own package: **Say Hello** in Quick Actions, a **Hello World** card in the details pane, a **Hello** dropdown in the command bar and a **Hello** panel with a slider in the sidebar, all shell scripts |
 | `finder-quick-actions` | The picture Quick Actions macOS keeps for Finder: Create PDF, Convert Image (PNG, JPEG, HEIC), Remove Background |
 | `extension-filter` | Lets you filter by file type, with a dropdown of the file types in the current folder |
 | `video-encoder` | A simple way to encode videos to formats optimised for social media |
@@ -86,11 +85,12 @@ can have).
 
 ## Making a package
 
-The quickest start is a copy of [`hello-world`](hello-world). It has one of each thing a package
+The quickest start is a copy of [`examples/hello-world`](examples/hello-world), which is not in the
+Marketplace. It has one of each thing a package
 can add, written as shell scripts, so nothing needs to be built:
 
 ```
-hello-world/
+examples/hello-world/
   package.json        what it adds: an action, a card, a filter and a panel
   bin/hello           the action, the card's report and the card's button
   bin/hello-filter    the filter, which keeps running and talks in JSON lines
@@ -429,7 +429,7 @@ program → rustyfiles   {"type":"update","id":"newSize","props":{"value":"1680 
 ms, an `update` within 50 ms), do slow work on a thread of its own and report it as a task, use no
 CPU while nothing happens (wait on stdin, never poll), and end when its stdin closes. rustyfiles
 ends it with `SIGTERM` when stdin closing was not enough: remove any half-written file then.
-See [`hello-world/bin/hello-panel`](hello-world/bin/hello-panel) (a shell script) and
+See [`examples/hello-world/bin/hello-panel`](examples/hello-world/bin/hello-panel) (a shell script) and
 [`examples/image-resizer`](examples/image-resizer) (Swift).
 
 ### webPanels: a web page, for your own packages only
@@ -519,7 +519,7 @@ RF_UNIVERSAL=1 ./build.sh  # for Apple silicon and Intel
 
 The script takes every folder here that has a `package.json`. A folder with a `Package.swift` is
 built with SwiftPM, and the programs its manifest names are copied into `bin/`; any other folder
-(such as `hello-world`) is taken as it is. The `examples` folder is not built: its packages are
+(of scripts) is taken as it is. The `examples` folder is not built: its packages are
 for Local packages only. Each package is zipped as `<id>-<version>.zip` into the
 folder. They then show up under **Available** in Settings › Marketplace in rustyfiles. When
 the folder has several versions of a package, the newest is offered.
