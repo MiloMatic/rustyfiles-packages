@@ -24,6 +24,18 @@ func analyze(_ doc: MeshDocument, intersections: Bool) -> [MeshReport] {
     return doc.parts.map { Analyzer.analyze($0.mesh, options: o) }
 }
 
+/// The ? beside the issues the repair leaves alone: what they are and why they do not matter.
+func help(_ k: IssueKind) -> String {
+    switch k {
+    case .selfIntersections:
+        return "Faces of the same body that cut through each other, for example where two shapes overlap without being merged into one. It does not matter for 3D printing: the slicer fills whatever is inside the surface, so it prints as one solid."
+    case .overlappingShells:
+        return "Separate bodies that overlap each other. It does not matter for 3D printing: the slicer merges them into one solid when it slices."
+    default:
+        return k.explanation
+    }
+}
+
 func report(_ url: URL) {
     let doc: MeshDocument
     do { doc = try MeshDocument(url: url) } catch { fail("The mesh could not be read: \(error.localizedDescription)") }
@@ -46,10 +58,6 @@ func report(_ url: URL) {
             say(["type": "row", "label": k.title, "value": total(k).formatted(), "tone": "warning", "detail": k.explanation])
         }
     }
-    if !info.isEmpty {
-        say(["type": "heading", "text": "For information"])
-        for k in info { say(["type": "row", "label": k.title, "value": total(k).formatted(), "detail": k.explanation]) }
-    }
     say(["type": "heading", "text": "Mesh"])
     say(["type": "row", "label": "Format", "value": doc.formatName])
     if doc.parts.count > 1 { say(["type": "row", "label": "Parts", "value": doc.parts.count.formatted()]) }
@@ -57,6 +65,8 @@ func report(_ url: URL) {
     say(["type": "row", "label": "Shells (separate bodies)", "value": reports.reduce(0) { $0 + $1.shells }.formatted()])
     let holes = reports.reduce(0) { $0 + $1.holes }
     if holes > 0 { say(["type": "row", "label": "Holes", "value": holes.formatted()]) }
+    // what the repair leaves alone describes the mesh, with a ? that says why it is no error
+    for k in info { say(["type": "row", "label": k.title, "value": total(k).formatted(), "help": help(k)]) }
     let volume = reports.reduce(0.0) { $0 + $1.volume }
     // STL and 3MF are in millimetres
     say(["type": "row", "label": "Volume", "value": volume > 0 ? String(format: "%.2f cm³", volume / 1000) : "—"])

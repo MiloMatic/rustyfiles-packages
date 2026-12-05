@@ -1,7 +1,7 @@
 {
   "id": "mesh-repair",
   "name": "3D Mesh repair",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A Mesh check section in the details pane for one STL or 3MF file: it finds holes, non-manifold edges and vertices, flipped faces, inside-out shells, degenerate and duplicate faces, and shows self-intersections and overlapping shells. Fix issues saves a repaired copy beside the file, which is never changed; in a 3MF only the meshes change.",
   "author": "rustyfiles",
   "minAppVersion": "0.1.0",
