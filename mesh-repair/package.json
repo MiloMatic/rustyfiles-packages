@@ -1,11 +1,12 @@
 {
   "id": "mesh-repair",
   "name": "3D Mesh repair",
-  "version": "0.4.0",
-  "description": "A Mesh check section in the details pane for one STL or 3MF file: it finds holes, non-manifold edges and vertices, flipped faces, inside-out shells, degenerate and duplicate faces, and shows self-intersections and overlapping shells. Fix issues saves a repaired copy beside the file, or repairs the file itself when Replace file is ticked; in a 3MF only the meshes change.",
+  "version": "0.4.1",
+  "description": "Check and repair STL and 3MF files.",
   "author": "MiloMatic",
   "minAppVersion": "0.1.0",
   "changes": [
+    { "version": "0.4.1", "notes": ["A shorter description."] },
     { "version": "0.4.0", "notes": ["Replace file: Fix issues can repair the file itself instead of saving a copy beside it."] },
     { "version": "0.3.0", "notes": ["Self-intersecting faces and overlapping shells are listed under Mesh, with a ? that explains why they do not matter for 3D printing."] },
     { "version": "0.2.0", "notes": ["Closes seams between parts that only touch, removes flat shells and fixes the rounding errors an STL gets when it is saved."] }

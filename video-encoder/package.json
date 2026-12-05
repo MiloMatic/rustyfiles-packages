@@ -1,8 +1,11 @@
 {
   "id": "video-encoder",
   "name": "Video encoder",
-  "version": "0.1.0",
-  "description": "An Encode video section in the details pane for the selected videos: ready-made settings for social media, Facebook, Instagram, TikTok, YouTube, LinkedIn and X, and formats such as H.264, HEVC, ProRes, M4A and GIF. The new file is put beside the original, which is never changed. Uses the Mac's own encoders.",
+  "version": "0.1.1",
+  "description": "Encode videos for social media.",
+  "changes": [
+    { "version": "0.1.1", "notes": ["A shorter description."] }
+  ],
   "author": "MiloMatic",
   "minAppVersion": "0.1.0",
   "contributes": {

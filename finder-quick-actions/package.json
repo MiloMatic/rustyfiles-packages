@@ -1,8 +1,11 @@
 {
   "id": "finder-quick-actions",
   "name": "Finder Quick Actions",
-  "version": "0.3.0",
-  "description": "The picture actions of Finder's Quick Actions that macOS keeps for Finder: Create PDF, Convert Image (to PNG, JPEG or HEIC) and Remove Background. The originals are never changed.",
+  "version": "0.3.1",
+  "description": "Create PDF, Convert Image and Remove Background in the right-click menu.",
+  "changes": [
+    { "version": "0.3.1", "notes": ["A shorter description."] }
+  ],
   "author": "MiloMatic",
   "minAppVersion": "0.1.0",
   "contributes": {

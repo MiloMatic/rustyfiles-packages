@@ -1,8 +1,11 @@
 {
   "id": "extension-filter",
   "name": "Extension filter",
-  "version": "0.3.0",
-  "description": "A Types dropdown in the command bar: show only the extensions you tick, grouped by kind (Images, Videos, …), with how many of each the folder has.",
+  "version": "0.3.1",
+  "description": "Filter the folder by file type.",
+  "changes": [
+    { "version": "0.3.1", "notes": ["A shorter description."] }
+  ],
   "author": "MiloMatic",
   "minAppVersion": "0.1.0",
   "contributes": {

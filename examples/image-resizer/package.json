@@ -2,7 +2,7 @@
   "id": "image-resizer",
   "name": "Image resizer",
   "version": "0.1.0",
-  "description": "A Resize panel in the details pane for the selected pictures: sliders for the size and the quality, the new size and file size as you move them, and a button that saves a copy beside the original, which is never changed.",
+  "description": "Resize pictures, with a live estimate of the file size.",
   "author": "rustyfiles-packages",
   "minAppVersion": "0.1.0",
   "changes": [

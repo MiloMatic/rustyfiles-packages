@@ -2,7 +2,7 @@
   "id": "web-panel-example",
   "name": "Web panel example",
   "version": "0.1.0",
-  "description": "An example of a web panel: an HTML page in the details pane that shows the selection and runs a program of its own. Web panels work only for packages in Local packages, so this one is not in the Marketplace.",
+  "description": "An example of a web panel, for Local packages only.",
   "author": "rustyfiles-packages",
   "minAppVersion": "0.1.0",
   "changes": [
