@@ -13,14 +13,18 @@ No package comes with rustyfiles; every package is one the user adds.
 - [The packages](#the-packages)
 - [Making a package](#making-a-package): start from [`hello-world`](hello-world)
 - [Building the packages here](#building-the-packages-here)
+- [Publishing](#publishing-for-the-maintainers-of-this-repository)
 - [Sharing your package](#sharing-your-package)
 
 ## Adding a package to rustyfiles
 
-1. Get the package as a folder or a `.zip` (build the ones here with `./build.sh`, below).
-2. Put it in `~/Library/Application Support/rustyfiles/marketplace/source/`. **Open folder** in
-   Settings › Marketplace opens that folder.
-3. Click **Look again** in Settings › Marketplace, then **Install**.
+The packages in this repository are listed under **Available** in Settings › Marketplace:
+click **Install**. A package from somewhere else, or one you are making:
+
+1. Get the package as a folder or a `.zip`.
+2. Put it in the packages folder, `~/Library/Application Support/rustyfiles/marketplace/source/`.
+   **Open packages folder** in Settings › Marketplace opens it.
+3. It shows up under **Available** in Settings › Marketplace: click **Install**.
 
 Nothing a package adds shows up or runs until it is installed. A package's programs run as you, so
 install packages only from people you trust (see [Trust](#what-a-package-can-and-cannot-do)).
@@ -99,7 +103,7 @@ hello-world/
    printf '%s\n' '{"type":"folder","entries":[]}' '{"type":"select","ids":["text"]}' | bin/hello-filter
    ```
 
-4. Put the folder in the source folder, click **Look again** and **Install** (see
+4. Put the folder in the packages folder; it shows up under **Available**: click **Install** (see
    [Trying a package](#trying-a-package) to keep your own settings out of it).
 
 After that, write the programs in whatever you like: a Swift tool, a Python script, a binary.
@@ -142,8 +146,9 @@ my-package/
 
 To share a package, zip the folder. The zip may have `package.json` at its top, or a single
 folder that has it. Put the folder or the `.zip` in
-`~/Library/Application Support/rustyfiles/marketplace/source/`, then click **Look again**. When
-that folder has more than one version of a package, the newest is offered.
+`~/Library/Application Support/rustyfiles/marketplace/source/` (the packages folder); it shows up
+under **Available** at once. When that folder has more than one version of a package, the newest
+is offered.
 
 Keep the programs' execute permission in the zip. rustyfiles unpacks it with `ditto`, which
 keeps it, and `zip -r` and Finder's Compress also keep it.
@@ -345,7 +350,8 @@ An update keeps the package on or off as it was. Turning a package off hides wha
 ends its filter programs. Uninstalling removes its files. Files that its programs made are kept.
 
 To release a new version, raise `version`, add its notes at the top of `changes`, and put the new
-folder or zip in the source folder. The user then sees **Update to x**, **What's new**, and
+folder or zip in the packages folder, or publish it here (see
+[Publishing](#publishing-for-the-maintainers-of-this-repository)). The user then sees **Update to x**, **What's new**, and
 Settings › Marketplace (1).
 
 ### Trying a package
@@ -356,7 +362,7 @@ Settings › Marketplace (1).
   `RF_MARKETPLACE_DIR=<an empty folder>`. It then uses `<folder>/source` and `<folder>/installed`
   instead of the ones in Application Support.
 - After changing an installed package, raise its `version` (or uninstall it and install it again):
-  rustyfiles runs the installed copy, not the one in the source folder.
+  rustyfiles runs the installed copy, not the one in the packages folder.
 
 ### Before you share a package
 
@@ -380,10 +386,27 @@ RF_UNIVERSAL=1 ./build.sh  # for Apple silicon and Intel
 The script takes every folder here that has a `package.json`. A folder with a `Package.swift` is
 built with SwiftPM, and the programs its manifest names are copied into `bin/`; any other folder
 (such as `hello-world`) is taken as it is. Each package is zipped as `<id>-<version>.zip` into the
-folder. Then click **Look again** in Settings › Marketplace in rustyfiles, and **Install**. When
+folder. They then show up under **Available** in Settings › Marketplace in rustyfiles. When
 the folder has several versions of a package, the newest is offered.
 
 The packages with a `Tests` folder are tested with `swift test` in their folder.
+
+## Publishing (for the maintainers of this repository)
+
+rustyfiles lists the packages in `index.json` on the `main` branch as **Available** in
+Settings › Marketplace. Each entry is a package's `package.json`, the URL of its zip and the zip's
+SHA-256; rustyfiles downloads a zip only when the user clicks Install or Update, and refuses one
+whose SHA-256 is not the listed one. `./release.sh` makes the entries:
+
+```
+./release.sh               # build, upload to GitHub releases, write index.json
+git commit -m "…" index.json && git push
+```
+
+For every package whose version is not in `index.json` yet, it builds the package for Apple
+silicon and Intel, uploads the zip to a GitHub release named `<id>-<version>`, and writes its
+entry. A version already in `index.json` is left as it is, so a new version of a package needs a
+higher `version` (and a line in `changes`). It needs `gh`, signed in with write access.
 
 ## Sharing your package
 
