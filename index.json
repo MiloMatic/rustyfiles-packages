@@ -4,8 +4,16 @@
       "manifest": {
         "id": "extension-filter",
         "name": "Extension filter",
-        "version": "0.3.0",
-        "description": "A Types dropdown in the command bar: show only the extensions you tick, grouped by kind (Images, Videos, …), with how many of each the folder has.",
+        "version": "0.3.1",
+        "description": "Filter the folder by file type.",
+        "changes": [
+          {
+            "version": "0.3.1",
+            "notes": [
+              "A shorter description."
+            ]
+          }
+        ],
         "author": "MiloMatic",
         "minAppVersion": "0.1.0",
         "contributes": {
@@ -19,16 +27,24 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/extension-filter-0.3.0/extension-filter-0.3.0.zip",
-      "sha256": "750c9cfd357111fcdbb67f0efdf8e968ca3b41273ab2f4ba8581b55ef322dee3",
-      "size": 68947
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/extension-filter-0.3.1/extension-filter-0.3.1.zip",
+      "sha256": "f89e4ae6b309e5bb4ba0ae6c5a126679341618b9f333dcc002127819cbd3b035",
+      "size": 68895
     },
     {
       "manifest": {
         "id": "finder-quick-actions",
         "name": "Finder Quick Actions",
-        "version": "0.3.0",
-        "description": "The picture actions of Finder's Quick Actions that macOS keeps for Finder: Create PDF, Convert Image (to PNG, JPEG or HEIC) and Remove Background. The originals are never changed.",
+        "version": "0.3.1",
+        "description": "Create PDF, Convert Image and Remove Background in the right-click menu.",
+        "changes": [
+          {
+            "version": "0.3.1",
+            "notes": [
+              "A shorter description."
+            ]
+          }
+        ],
         "author": "MiloMatic",
         "minAppVersion": "0.1.0",
         "contributes": {
@@ -112,19 +128,25 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/finder-quick-actions-0.3.0/finder-quick-actions-0.3.0.zip",
-      "sha256": "2eb2eafdf951401df3972b01f2ea5777409d19d07a7e6e8c1d2205e87e8eb2cb",
-      "size": 42861
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/finder-quick-actions-0.3.1/finder-quick-actions-0.3.1.zip",
+      "sha256": "3e546200cfaddbe50388cdc06ef10ffed50d00055272dcab7bee6d8d657cef65",
+      "size": 42830
     },
     {
       "manifest": {
         "id": "hello-world",
         "name": "Hello World",
-        "version": "0.2.0",
-        "description": "A starting point for your own package: a Say Hello action in the Quick Actions menu, a Hello World card in the details pane, a Hello dropdown in the command bar and a panel with a slider in the sidebar, all shell scripts.",
+        "version": "0.2.1",
+        "description": "A starting point for your own package.",
         "author": "rustyfiles-packages",
         "minAppVersion": "0.1.0",
         "changes": [
+          {
+            "version": "0.2.1",
+            "notes": [
+              "A shorter description."
+            ]
+          },
           {
             "version": "0.2.0",
             "notes": [
@@ -220,16 +242,24 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/hello-world-0.2.0/hello-world-0.2.0.zip",
-      "sha256": "964f42ed3b5aa4935a8c30cadf06e328974c3273bfc6a80ac0758bb49269ea6b",
-      "size": 4344
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/hello-world-0.2.1/hello-world-0.2.1.zip",
+      "sha256": "08f9f00b89ba1de10a6eaffc0c7f7969a6ae128eb9448593199d79252a0ad099",
+      "size": 4290
     },
     {
       "manifest": {
         "id": "image-converter",
         "name": "Image converter",
-        "version": "0.1.0",
-        "description": "A Convert image section in the details pane for the selected pictures: ready-made sizes for social media, Facebook, Instagram, LinkedIn, X and YouTube, for the web and mail, and formats such as JPEG, PNG, HEIC and AVIF. The new picture is put beside the original, which is never changed. Uses the Mac's own image writer.",
+        "version": "0.1.1",
+        "description": "Convert pictures for social media and the web.",
+        "changes": [
+          {
+            "version": "0.1.1",
+            "notes": [
+              "A shorter description."
+            ]
+          }
+        ],
         "author": "MiloMatic",
         "minAppVersion": "0.1.0",
         "contributes": {
@@ -410,19 +440,25 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.0/image-converter-0.1.0.zip",
-      "sha256": "15729d6bb5ed625688ef4c199cad8107877b8241db0a56f9bc979fe5fcec2218",
-      "size": 57659
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/image-converter-0.1.1/image-converter-0.1.1.zip",
+      "sha256": "b461d83ab3c73c050c54fdc6fb6766c21a25436335e12465b9002ecbcd383df4",
+      "size": 57566
     },
     {
       "manifest": {
         "id": "mesh-repair",
         "name": "3D Mesh repair",
-        "version": "0.4.0",
-        "description": "A Mesh check section in the details pane for one STL or 3MF file: it finds holes, non-manifold edges and vertices, flipped faces, inside-out shells, degenerate and duplicate faces, and shows self-intersections and overlapping shells. Fix issues saves a repaired copy beside the file, or repairs the file itself when Replace file is ticked; in a 3MF only the meshes change.",
+        "version": "0.4.1",
+        "description": "Check and repair STL and 3MF files.",
         "author": "MiloMatic",
         "minAppVersion": "0.1.0",
         "changes": [
+          {
+            "version": "0.4.1",
+            "notes": [
+              "A shorter description."
+            ]
+          },
           {
             "version": "0.4.0",
             "notes": [
@@ -479,16 +515,24 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/mesh-repair-0.4.0/mesh-repair-0.4.0.zip",
-      "sha256": "47d78eddea9d1474cf6a1c7bc63bf06cf6002e9fe3be2d38da9b90b55491b086",
-      "size": 329559
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/mesh-repair-0.4.1/mesh-repair-0.4.1.zip",
+      "sha256": "a5c9491039b0e17c30559b5ca05f2bc96c4844c12e63d80fff10ae6468322f4e",
+      "size": 329443
     },
     {
       "manifest": {
         "id": "video-encoder",
         "name": "Video encoder",
-        "version": "0.1.0",
-        "description": "An Encode video section in the details pane for the selected videos: ready-made settings for social media, Facebook, Instagram, TikTok, YouTube, LinkedIn and X, and formats such as H.264, HEVC, ProRes, M4A and GIF. The new file is put beside the original, which is never changed. Uses the Mac's own encoders.",
+        "version": "0.1.1",
+        "description": "Encode videos for social media.",
+        "changes": [
+          {
+            "version": "0.1.1",
+            "notes": [
+              "A shorter description."
+            ]
+          }
+        ],
         "author": "MiloMatic",
         "minAppVersion": "0.1.0",
         "contributes": {
@@ -654,9 +698,9 @@
           ]
         }
       },
-      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/video-encoder-0.1.0/video-encoder-0.1.0.zip",
-      "sha256": "8060d6998a05e0090534923a6b5d43525104339c24aa886a485d9ff87b1d2b54",
-      "size": 122255
+      "url": "https://github.com/MiloMatic/rustyfiles-packages/releases/download/video-encoder-0.1.1/video-encoder-0.1.1.zip",
+      "sha256": "81a298cdb0da41054fc5231b4d6b0ff7e1458ef06ee36fc30ceb4fc8be0dba87",
+      "size": 122148
     }
   ]
 }
